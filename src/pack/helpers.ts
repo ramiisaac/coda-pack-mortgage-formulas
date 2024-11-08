@@ -1,13 +1,11 @@
-import * as coda from "@codahq/packs-sdk";
-
 // Strategy Pattern for Number Formatting
-class NumberFormatterStrategy {
-    format(value: number, decimals?: number): string {
+export class NumberFormatterStrategy {
+    format(_value: number, _decimals?: number): string {
         throw new Error("This method should be overridden");
     }
 }
 
-class CurrencyFormatter extends NumberFormatterStrategy {
+export class CurrencyFormatter extends NumberFormatterStrategy {
     format(value: number, decimals: number = 2): string {
         return new Intl.NumberFormat('en-US', {
             style: 'currency',
@@ -18,7 +16,7 @@ class CurrencyFormatter extends NumberFormatterStrategy {
     }
 }
 
-class PercentageFormatter extends NumberFormatterStrategy {
+export class PercentageFormatter extends NumberFormatterStrategy {
     format(value: number): string {
         return new Intl.NumberFormat('en-US', {
             style: 'percent',
@@ -28,7 +26,7 @@ class PercentageFormatter extends NumberFormatterStrategy {
     }
 }
 
-class StandardNumberFormatter extends NumberFormatterStrategy {
+export class StandardNumberFormatter extends NumberFormatterStrategy {
     format(value: number, decimals: number = 2): string {
         return new Intl.NumberFormat('en-US', {
             minimumFractionDigits: decimals,
@@ -37,8 +35,13 @@ class StandardNumberFormatter extends NumberFormatterStrategy {
     }
 }
 
+// Formatter Instances
+export const currencyFormatter = new CurrencyFormatter();
+export const percentageFormatter = new PercentageFormatter();
+export const standardNumberFormatter = new StandardNumberFormatter();
+
 // Context class
-class NumberFormatContext {
+export class NumberFormatContext {
     private strategy: NumberFormatterStrategy;
 
     constructor(strategy: NumberFormatterStrategy) {
@@ -52,24 +55,4 @@ class NumberFormatContext {
     executeStrategy(value: number, decimals?: number): string {
         return this.strategy.format(value, decimals);
     }
-}
-
-// Usage of Strategy Pattern
-const currencyFormatter = new CurrencyFormatter();
-const percentageFormatter = new PercentageFormatter();
-const standardNumberFormatter = new StandardNumberFormatter();
-
-export const formatCurrency = (amount: number, decimals: number = 2): string => {
-    const context = new NumberFormatContext(currencyFormatter);
-    return context.executeStrategy(amount, decimals);
-}
-
-export const formatPercentage = (value: number): string => {
-    const context = new NumberFormatContext(percentageFormatter);
-    return context.executeStrategy(value);
-}
-
-export const formatNumber = (value: number, decimals: number = 2): string => {
-    const context = new NumberFormatContext(standardNumberFormatter);
-    return context.executeStrategy(value, decimals);
 }

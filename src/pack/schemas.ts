@@ -17,12 +17,15 @@ export const LoanSchema = coda.makeObjectSchema({
     properties: {
         id: { type: coda.ValueType.Number },
     },
+    displayProperty: "id",
+    idProperty: "id",
 });
 
 
-// Property Schema
+// Property Schema (Used for Sync Table)
 export const PropertySchema = coda.makeObjectSchema({
     properties: {
+        id: { type: coda.ValueType.Number },
         address: { type: coda.ValueType.String },
         askingPrice: { type: coda.ValueType.Number },
         sqft: { type: coda.ValueType.Number },
@@ -32,6 +35,7 @@ export const PropertySchema = coda.makeObjectSchema({
         pricePerSqft: { type: coda.ValueType.Number },
     },
     displayProperty: "address",
+    idProperty: "id",
 });
 
 
@@ -60,9 +64,10 @@ export const InvestorSchema = coda.makeObjectSchema({
 });
 
 
-// Deal Schema
+// Deal Schema (Used for Sync Table)
 export const DealSchema = coda.makeObjectSchema({
     properties: {
+        id: { type: coda.ValueType.Number },
         mortgage: { type: coda.ValueType.Object, properties: MortgageSchema.properties },
         downPayment: { type: coda.ValueType.Number },
         monthlyPropertyExpense: { type: coda.ValueType.Number },
@@ -70,5 +75,7 @@ export const DealSchema = coda.makeObjectSchema({
         postDealCash: { type: coda.ValueType.Number },
         annualPercentRate: { type: coda.ValueType.Number },
     },
+    displayProperty: "postDealCash",
+    idProperty: "id",
 });
 

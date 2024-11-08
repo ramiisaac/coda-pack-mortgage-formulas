@@ -10,4 +10,8 @@
     "hide-files.files": [],
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 0,
+    "editor.tokenColorCustomizations": {
+        "comments": "",
+        "textMateRules": []
+    },
 }

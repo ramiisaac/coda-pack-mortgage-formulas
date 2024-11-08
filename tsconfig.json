@@ -1,24 +1,24 @@
 {
-  
-  "references": [
-    { "path": "./src/lib/tsconfig.lib.json" },
-    { "path": "./src/pack/tsconfig.pack.json" }
-  ],
-  
+  "compileOnSave": true,
   "compilerOptions": {
     "composite": true,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    
+    "target": "ES6",
+    "module": "CommonJS",
+    "strict": true,
+    "moduleResolution": "node",
     "baseUrl": "./",
     "paths": {
       "@lib/*": ["src/lib/*"],
       "@pack/*": ["src/pack/*"]
-    }
-
+    },
+    "typeRoots": ["src/@types"],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true
   },
-  
-  "include": ["src/**/*"],
-  "exclude": ["node_modules"]
-
+  "references": [
+    { "path": "./src/lib" },
+    { "path": "./src/pack" }
+  ],
+  "exclude": ["node_modules", "dist"]
 }

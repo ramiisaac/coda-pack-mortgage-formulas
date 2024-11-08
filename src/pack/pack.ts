@@ -1,12 +1,11 @@
 import * as coda from "@codahq/packs-sdk";
 
-import { createMortgage, MortgageProgram, Mortgage } from "@lib/mortgages";
-import { createProperty, Property } from "@lib/properties";
-import { createInvestor, Investor } from "@lib/investors";
-import { createDeal, Deal } from "@lib/deals";
+import { createMortgage, MortgageProgram } from "@lib/mortgages";
+import { createProperty } from "@lib/properties";
+import { createDeal } from "@lib/deals";
 
-import { PropertySchema, DealSchema, InvestorSchema, MortgageSchema } from "./schemas";
-import { formatCurrency, formatPercentage, formatNumber } from "./helpers";
+import { PropertySchema, DealSchema } from "./schemas";
+import { currencyFormatter, percentageFormatter, NumberFormatContext } from "./helpers";
 
 export const pack = coda.newPack();
 
@@ -133,7 +132,7 @@ pack.addSyncTable({
     parameters: [],
     execute: async function ([], context) {
       return {
-        results: [] // Your property data would go here
+        result: [], // Your property data would go here
       };
     },
   },
@@ -149,7 +148,7 @@ pack.addSyncTable({
     parameters: [],
     execute: async function ([], context) {
       return {
-        results: [] // Your deal data would go here
+        result: [], // Your deal data would go here
       };
     },
   },
@@ -159,8 +158,20 @@ pack.addSyncTable({
 
 pack.addColumnFormat({
   name: "Currency",
-  formulaName: "FormatCurrency",
   instructions: "Format as currency with optional decimals",
+  formulaName: "FormatCurrency",
+});
+
+pack.addColumnFormat({
+  name: "Percentage",
+  formulaName: "FormatPercentage",
+  instructions: "Format as percentage",
+});
+
+// Formulas for Column Formats
+pack.addFormula({
+  name: "FormatCurrency",
+  description: "Format as currency with optional decimals",
   parameters: [
     coda.makeParameter({
       type: coda.ParameterType.Number,
@@ -174,20 +185,16 @@ pack.addColumnFormat({
       optional: true,
     }),
   ],
+  resultType: coda.ValueType.String,
   execute: async function ([amount, decimals = 2], context) {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    }).format(amount);
+    const contextFormatter = new NumberFormatContext(currencyFormatter);
+    return contextFormatter.executeStrategy(amount, decimals);
   },
 });
 
-pack.addColumnFormat({
-  name: "Percentage",
-  formulaName: "FormatPercentage",
-  instructions: "Format as percentage",
+pack.addFormula({
+  name: "FormatPercentage",
+  description: "Format as percentage",
   parameters: [
     coda.makeParameter({
       type: coda.ParameterType.Number,
@@ -195,11 +202,9 @@ pack.addColumnFormat({
       description: "Value to format as percentage",
     }),
   ],
+  resultType: coda.ValueType.String,
   execute: async function ([value], context) {
-    return new Intl.NumberFormat('en-US', {
-      style: 'percent',
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(value);
+    const contextFormatter = new NumberFormatContext(percentageFormatter);
+    return contextFormatter.executeStrategy(value);
   },
 });
