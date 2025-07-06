@@ -79,3 +79,58 @@ export const DealSchema = coda.makeObjectSchema({
     idProperty: "id",
 });
 
+
+// Liabilities Schema
+export const LiabilitySchema = coda.makeObjectSchema({
+    properties: {
+        id: { type: coda.ValueType.Number },
+        type: { type: coda.ValueType.String },
+        amount: { type: coda.ValueType.Number },
+        interestRate: { type: coda.ValueType.Number },
+        monthlyPayment: { type: coda.ValueType.Number },
+    },
+    displayProperty: "type",
+    idProperty: "id",
+});
+
+
+// Income Schema
+export const IncomeSchema = coda.makeObjectSchema({
+    properties: {
+        id: { type: coda.ValueType.Number },
+        source: { type: coda.ValueType.String },
+        amount: { type: coda.ValueType.Number },
+        frequency: { type: coda.ValueType.String },
+    },
+    displayProperty: "source",
+    idProperty: "id",
+});
+
+
+// Real Estate Owned (REO) Schema
+export const REOSchema = coda.makeObjectSchema({
+    properties: {
+        id: { type: coda.ValueType.Number },
+        address: { type: coda.ValueType.String },
+        purchasePrice: { type: coda.ValueType.Number },
+        currentValue: { type: coda.ValueType.Number },
+        mortgageBalance: { type: coda.ValueType.Number },
+    },
+    displayProperty: "address",
+    idProperty: "id",
+});
+
+
+// Loan Scenarios Schema
+export const LoanScenarioSchema = coda.makeObjectSchema({
+    properties: {
+        id: { type: coda.ValueType.Number },
+        scenarioName: { type: coda.ValueType.String },
+        loanAmount: { type: coda.ValueType.Number },
+        interestRate: { type: coda.ValueType.Number },
+        term: { type: coda.ValueType.Number },
+    },
+    displayProperty: "scenarioName",
+    idProperty: "id",
+});
+
