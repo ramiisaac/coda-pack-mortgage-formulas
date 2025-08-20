@@ -1,8 +1,11 @@
 {
-  "name": "my-coda-pack",
+  "name": "coda-mlo-i",
   "version": "1.0.0",
-  "description": "Mortgage loan originator pack for simulations on Coda",
+  "description": "A Coda Pack for mortgage loan originators with simulation and calculation features",
+  "author": "Rami Isaac <https://github.com/ramiisaac>",
+  "license": "ISC",
   "main": "dist/pack/pack.js",
+  "type": "commonjs",
   "scripts": {
     "test": "mocha -r ts-node/register src/tests/**/*.ts",
     "build:lib": "tsc -b src/lib/tsconfig.json --verbose",
@@ -17,10 +20,8 @@
     "lint": "eslint 'src/**/*.{ts,tsx}'",
     "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json}'"
   },
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "@codahq/packs-sdk": "^1.0.0",
+    "@codahq/packs-sdk": "^1.8.6",
     "tsconfig-paths": "^4.2.0"
   },
   "devDependencies": {
@@ -57,5 +58,5 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.0.0"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "pnpm@9.12.3"
 }
