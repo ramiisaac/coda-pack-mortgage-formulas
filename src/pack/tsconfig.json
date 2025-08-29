@@ -3,7 +3,7 @@
   "compilerOptions": {
     "incremental": true,
     "target": "ES6",
-    "module": "CommonJS",
+    "module": "node16",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "composite": true,
@@ -16,7 +16,7 @@
     "noImplicitAny": true,
     "strictNullChecks": true,
     "noUnusedParameters": false,
-    "moduleResolution": "node",
+    "moduleResolution": "node16",
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,

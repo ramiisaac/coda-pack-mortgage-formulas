@@ -2,42 +2,45 @@
 
 # src/lib
 
-This directory contains the core logic for the MLO application. 
+This directory contains the core logic for the MLO application.
 
+## Current Modules
 
-## Modules
+- `common`: Shared types and utilities.
+- `mortgages`: Mortgage program configuration, amortization, and payment engines.
+- `properties`: Property entity creation and derived metrics.
+- `investors`: Investor entity and income normalization.
+- `deals`: Deal synthesis (investor, property, and mortgage).
+- `analysis`: Refinance, payment, risk, and fee helper calculations (moved from pack).
 
-- `properties`: Contains logic for property-related operations.
-- `investors`: Contains logic for investor-related operations.
-- `mortgages`: Contains logic for mortgage-related operations.
-- `deals`: Contains logic for deal-related operations.
-- `common`: Contains shared types, constants, and utility functions used across the application.
+## Design Principles
 
-## Modules to be implemented
+- Pure deterministic functions.
+- No SDK or IO side effects.
+- Re-export via `src/lib/index.ts` for concise imports (`@lib/*`).
+
+## Planned or Not Yet Implemented Modules
 
 - `assets`: Contains logic for asset-related operations.
 - `liabilities`: Contains logic for liability-related operations.
-- `income`: Contains logic for income-related operations.
-- 
+- `income`: Advanced normalization.
 - `expenses`: Contains logic for expense-related operations.
 - `taxes`: Contains logic for tax-related operations.
-
-
-
-
-
-
-
-
 - `cashFlows`: Contains logic for cash flow-related operations.
 - `reports`: Contains logic for report-related operations.
 - `analytics`: Contains logic for analytics-related operations.
 - `settings`: Contains logic for settings-related operations.
 - `api`: Contains logic for API-related operations.
 - `ui`: Contains logic for UI-related operations.
-- `utils`: Contains utility functions used across the application.
-- `config`: Contains configuration files for the application.
-- `hooks`: Contains custom hooks used across the application.
-- `contexts`: Contains context providers used across the application.
-- `hooks`: Contains custom hooks used across the application.
-- `types`: Contains type definitions used across the application.
+- `hooks` and `contexts`: Only if React adapter layer is added.
+
+## Adding A Module
+
+1. Create a folder under `src/lib/<module>`.
+2. Export from its `index.ts`.
+3. Re-export in `src/lib/index.ts`.
+4. Consume from the pack layer via path alias.
+
+## Moving Logic From Pack
+
+All business and math helpers belong in the lib. Pack should only compose formulas, schemas, and formatting.

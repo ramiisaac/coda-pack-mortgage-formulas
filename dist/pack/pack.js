@@ -46,6 +46,7 @@ exports.pack = void 0;
 const coda = __importStar(require("@codahq/packs-sdk"));
 const mortgages_1 = require("@lib/mortgages");
 const helpers_1 = require("./helpers");
+const analysisHelpers_1 = require("./analysisHelpers");
 exports.pack = coda.newPack();
 // ------------------------------------------------------------
 // Core Payment Calculations
@@ -97,11 +98,6 @@ exports.pack.addFormula({
             const acceleratedWeekly = monthlyPayment / 4;
             // Calculate time and interest savings
             const regularTotalInterest = mortgage.totalInterest;
-            const biWeeklyMortgage = (0, mortgages_1.createMortgage)({
-                loanAmount,
-                interestRate,
-                mortgageProgram: mortgageProgram,
-            });
             // Simplified calculations for example
             const yearsSavedBiWeekly = mortgage.amortizationTable.length / 12 * 0.15;
             const yearsSavedWeekly = mortgage.amortizationTable.length / 12 * 0.17;
@@ -154,7 +150,7 @@ exports.pack.addFormula({
             yearsSaved: { type: coda.ValueType.Number },
             totalInterestSaved: { type: coda.ValueType.Number },
             totalPaymentSaved: { type: coda.ValueType.Number },
-            amortizationEffect: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
+            amortizationEffect: { type: coda.ValueType.Array, items: coda.makeObjectSchema({ properties: { year: { type: coda.ValueType.Number }, regularBalance: { type: coda.ValueType.Number }, acceleratedBalance: { type: coda.ValueType.Number }, savings: { type: coda.ValueType.Number } } }) },
         },
     }),
     execute: function (_a) {
@@ -294,7 +290,7 @@ exports.pack.addFormula({
             totalInterest: { type: coda.ValueType.Number },
             interestToLoanRatio: { type: coda.ValueType.Number },
             dailyInterest: { type: coda.ValueType.Number },
-            yearlyInterestBreakdown: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
+            yearlyInterestBreakdown: { type: coda.ValueType.Array, items: coda.makeObjectSchema({ properties: { year: { type: coda.ValueType.Number }, interest: { type: coda.ValueType.Number }, principal: { type: coda.ValueType.Number }, ratio: { type: coda.ValueType.Number } } }) },
         },
     }),
     execute: function (_a) {
@@ -548,8 +544,8 @@ exports.pack.addFormula({
             worstCasePayment: { type: coda.ValueType.Number },
             paymentShock: { type: coda.ValueType.Number },
             breakEvenRate: { type: coda.ValueType.Number },
-            adjustmentScenarios: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
-            rateProjections: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
+            adjustmentScenarios: { type: coda.ValueType.Array, items: coda.makeObjectSchema({ properties: { year: { type: coda.ValueType.Number }, rate: { type: coda.ValueType.Number }, payment: { type: coda.ValueType.Number }, change: { type: coda.ValueType.Number } } }) },
+            rateProjections: { type: coda.ValueType.Array, items: coda.makeObjectSchema({ properties: { scenario: { type: coda.ValueType.String }, rate: { type: coda.ValueType.Number }, payment: { type: coda.ValueType.Number } } }) },
             riskAssessment: { type: coda.ValueType.String },
             recommendations: { type: coda.ValueType.Array, items: { type: coda.ValueType.String } },
         },
@@ -570,7 +566,6 @@ exports.pack.addFormula({
             const breakEvenRate = initialRate + 0.02; // Simplified example
             // Generate adjustment scenarios
             const adjustmentScenarios = [];
-            let currentRate = initialRate;
             for (let year = fixedPeriod; year <= 30; year += adjustmentPeriod) {
                 const projectedRate = Math.min(indexRate + margin, worstCaseRate);
                 const payment = calculateMonthlyPayment(loanAmount, projectedRate, 360);
@@ -640,7 +635,7 @@ exports.pack.addFormula({
         }),
         coda.makeParameter({
             type: coda.ParameterType.Number,
-            name: "heloclRate",
+            name: "helocRate",
             description: "HELOC interest rate",
         }),
         coda.makeParameter({
@@ -658,8 +653,8 @@ exports.pack.addFormula({
             combinedLTV: { type: coda.ValueType.Number },
             interestOnlyPayment: { type: coda.ValueType.Number },
             fullyAmortizedPayment: { type: coda.ValueType.Number },
-            drawPeriodSchedule: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
-            repaymentSchedule: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
+            drawPeriodSchedule: { type: coda.ValueType.Array, items: coda.makeObjectSchema({ properties: { year: { type: coda.ValueType.Number }, payment: { type: coda.ValueType.Number }, type: { type: coda.ValueType.String }, balance: { type: coda.ValueType.Number } } }) },
+            repaymentSchedule: { type: coda.ValueType.Array, items: coda.makeObjectSchema({ properties: { year: { type: coda.ValueType.Number }, payment: { type: coda.ValueType.Number }, type: { type: coda.ValueType.String }, balance: { type: coda.ValueType.Number } } }) },
             paymentShock: { type: coda.ValueType.Number },
             recommendations: { type: coda.ValueType.Array, items: { type: coda.ValueType.String } },
         },
@@ -786,9 +781,9 @@ exports.pack.addFormula({
             recommendedConditions: { type: coda.ValueType.Array, items: { type: coda.ValueType.String } },
             maxQualifyingLoanAmount: { type: coda.ValueType.Number },
             requiredReserves: { type: coda.ValueType.Number },
-            creditAnalysis: { type: coda.ValueType.Object },
-            incomeAnalysis: { type: coda.ValueType.Object },
-            assetAnalysis: { type: coda.ValueType.Object },
+            creditAnalysis: coda.makeObjectSchema({ properties: { category: { type: coda.ValueType.String }, scoreAdjustment: { type: coda.ValueType.Number } } }),
+            incomeAnalysis: coda.makeObjectSchema({ properties: { monthlyIncome: { type: coda.ValueType.Number }, dti: { type: coda.ValueType.Number }, status: { type: coda.ValueType.String } } }),
+            assetAnalysis: coda.makeObjectSchema({ properties: { downPaymentPercent: { type: coda.ValueType.Number }, reserveMonths: { type: coda.ValueType.Number }, status: { type: coda.ValueType.String } } }),
         },
     }),
     execute: function (_a) {
@@ -804,7 +799,7 @@ exports.pack.addFormula({
             const compensatingFactors = [];
             const recommendedConditions = [];
             // Credit Analysis
-            const creditAnalysis = analyzeCreditProfile(creditScore);
+            const creditAnalysis = (0, analysisHelpers_1.analyzeCreditProfile)(creditScore);
             qualificationScore += creditAnalysis.scoreAdjustment;
             // DTI Analysis
             const dtiAnalysis = {
@@ -814,15 +809,8 @@ exports.pack.addFormula({
             };
             qualificationScore += dti <= 43 ? 10 : -20;
             // Reserve Analysis
-            const requiredReserves = calculateRequiredReserves(occupancyType, loanAmount);
-            const reserveAnalysis = {
-                required: requiredReserves,
-                actual: reserves,
-                status: reserves >= requiredReserves ? "Sufficient" : "Insufficient",
-                recommendation: reserves < requiredReserves ?
-                    `Need ${requiredReserves - reserves} more months of reserves` :
-                    "Reserves requirement met",
-            };
+            const requiredReserves = (0, analysisHelpers_1.calculateRequiredReserves)(occupancyType, loanAmount);
+            // reserveAnalysis removed (unused)
             qualificationScore += reserves >= requiredReserves ? 10 : -15;
             // Asset Analysis
             const assetAnalysis = {
@@ -847,7 +835,7 @@ exports.pack.addFormula({
             else
                 riskLevel = "Very High Risk";
             // Calculate max qualifying amount
-            const maxQualifyingLoanAmount = calculateMaxLoanAmount(monthlyIncome, monthlyDebts, creditScore, downPayment);
+            const maxQualifyingLoanAmount = (0, analysisHelpers_1.calculateMaxLoanAmount)(monthlyIncome, monthlyDebts, creditScore, downPayment);
             return {
                 qualificationScore,
                 riskLevel,
@@ -858,11 +846,7 @@ exports.pack.addFormula({
                 maxQualifyingLoanAmount,
                 requiredReserves,
                 creditAnalysis,
-                incomeAnalysis: {
-                    monthlyIncome,
-                    dti,
-                    dtiAnalysis,
-                },
+                incomeAnalysis: { monthlyIncome, dti, status: dtiAnalysis.status },
                 assetAnalysis,
             };
         });
@@ -909,7 +893,31 @@ exports.pack.addFormula({
             overallRiskScore: { type: coda.ValueType.Number },
             riskCategory: { type: coda.ValueType.String },
             keyRiskFactors: { type: coda.ValueType.Array, items: { type: coda.ValueType.String } },
-            stressTests: { type: coda.ValueType.Object },
+            stressTests: coda.makeObjectSchema({
+                properties: {
+                    incomeReduction: coda.makeObjectSchema({
+                        properties: {
+                            scenario: { type: coda.ValueType.String },
+                            newDTI: { type: coda.ValueType.Number },
+                            impact: { type: coda.ValueType.String },
+                        },
+                    }),
+                    propertyValueDecline: coda.makeObjectSchema({
+                        properties: {
+                            scenario: { type: coda.ValueType.String },
+                            newLTV: { type: coda.ValueType.Number },
+                            impact: { type: coda.ValueType.String },
+                        },
+                    }),
+                    rateIncrease: coda.makeObjectSchema({
+                        properties: {
+                            scenario: { type: coda.ValueType.String },
+                            paymentIncrease: { type: coda.ValueType.Number },
+                            impact: { type: coda.ValueType.String },
+                        },
+                    }),
+                },
+            }),
             mitigationStrategies: { type: coda.ValueType.Array, items: { type: coda.ValueType.String } },
             probabilityOfDefault: { type: coda.ValueType.Number },
             lossGivenDefault: { type: coda.ValueType.Number },
@@ -1118,12 +1126,48 @@ exports.pack.addFormula({
     resultType: coda.ValueType.Object,
     schema: coda.makeObjectSchema({
         properties: {
-            baseProjection: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
-            conservativeProjection: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
-            aggressiveProjection: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
+            baseProjection: {
+                type: coda.ValueType.Array,
+                items: coda.makeObjectSchema({
+                    properties: {
+                        year: { type: coda.ValueType.Number },
+                        value: { type: coda.ValueType.Number },
+                        appreciationRate: { type: coda.ValueType.Number },
+                        volatilityImpact: { type: coda.ValueType.Number },
+                    },
+                }),
+            },
+            conservativeProjection: {
+                type: coda.ValueType.Array,
+                items: coda.makeObjectSchema({
+                    properties: {
+                        year: { type: coda.ValueType.Number },
+                        value: { type: coda.ValueType.Number },
+                        appreciationRate: { type: coda.ValueType.Number },
+                        volatilityImpact: { type: coda.ValueType.Number },
+                    },
+                }),
+            },
+            aggressiveProjection: {
+                type: coda.ValueType.Array,
+                items: coda.makeObjectSchema({
+                    properties: {
+                        year: { type: coda.ValueType.Number },
+                        value: { type: coda.ValueType.Number },
+                        appreciationRate: { type: coda.ValueType.Number },
+                        volatilityImpact: { type: coda.ValueType.Number },
+                    },
+                }),
+            },
             totalAppreciation: { type: coda.ValueType.Number },
             averageAnnualGrowth: { type: coda.ValueType.Number },
-            volatilityImpact: { type: coda.ValueType.Object },
+            volatilityImpact: coda.makeObjectSchema({
+                properties: {
+                    maximum: { type: coda.ValueType.Number },
+                    minimum: { type: coda.ValueType.Number },
+                    average: { type: coda.ValueType.Number },
+                },
+            }),
         },
     }),
     execute: function (_a) {
@@ -1227,7 +1271,17 @@ exports.pack.addFormula({
             floodInsurance: { type: coda.ValueType.Number },
             monthlyEscrow: { type: coda.ValueType.Number },
             totalMonthlyPayment: { type: coda.ValueType.Number },
-            projectedIncreases: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
+            projectedIncreases: {
+                type: coda.ValueType.Array,
+                items: coda.makeObjectSchema({
+                    properties: {
+                        year: { type: coda.ValueType.Number },
+                        projectedTax: { type: coda.ValueType.Number },
+                        projectedInsurance: { type: coda.ValueType.Number },
+                        projectedMonthlyEscrow: { type: coda.ValueType.Number },
+                    },
+                }),
+            },
         },
     }),
     execute: function (_a) {
@@ -1321,14 +1375,98 @@ exports.pack.addFormula({
     resultType: coda.ValueType.Object,
     schema: coda.makeObjectSchema({
         properties: {
-            standardRefinance: { type: coda.ValueType.Object },
-            cashOutRefinance: { type: coda.ValueType.Object },
-            termModification: { type: coda.ValueType.Object },
-            breakEvenAnalysis: { type: coda.ValueType.Object },
-            netTangibleBenefit: { type: coda.ValueType.Object },
-            debtConsolidation: { type: coda.ValueType.Object },
-            investmentAnalysis: { type: coda.ValueType.Object },
-            taxImpact: { type: coda.ValueType.Object },
+            standardRefinance: coda.makeObjectSchema({
+                properties: {
+                    newPayment: { type: coda.ValueType.Number },
+                    monthlySavings: { type: coda.ValueType.Number },
+                    totalSavings: { type: coda.ValueType.Number },
+                    paymentReduction: { type: coda.ValueType.Number },
+                    rateReduction: { type: coda.ValueType.Number },
+                    closingCosts: { type: coda.ValueType.Number },
+                    apr: { type: coda.ValueType.Number },
+                },
+            }),
+            cashOutRefinance: coda.makeObjectSchema({
+                properties: {
+                    newBalance: { type: coda.ValueType.Number },
+                    ltv: { type: coda.ValueType.Number },
+                    monthlyPayment: { type: coda.ValueType.Number },
+                    cashOutCost: { type: coda.ValueType.Number },
+                    effectiveRate: { type: coda.ValueType.Number },
+                    breakEvenMonths: { type: coda.ValueType.Number },
+                    riskAssessment: { type: coda.ValueType.String },
+                },
+            }),
+            termModification: {
+                type: coda.ValueType.Array,
+                items: coda.makeObjectSchema({
+                    properties: {
+                        termYears: { type: coda.ValueType.Number },
+                        monthlyPayment: { type: coda.ValueType.Number },
+                        paymentDifference: { type: coda.ValueType.Number },
+                        totalInterest: { type: coda.ValueType.Number },
+                        interestSavings: { type: coda.ValueType.Number },
+                        paymentToIncomeRequired: { type: coda.ValueType.Number },
+                    },
+                }),
+            },
+            breakEvenAnalysis: coda.makeObjectSchema({
+                properties: {
+                    breakEvenMonths: { type: coda.ValueType.Number },
+                    netBreakEvenMonths: { type: coda.ValueType.Number },
+                    monthlySavings: { type: coda.ValueType.Number },
+                    annualSavings: { type: coda.ValueType.Number },
+                    fiveYearSavings: { type: coda.ValueType.Number },
+                    tenYearSavings: { type: coda.ValueType.Number },
+                },
+            }),
+            netTangibleBenefit: coda.makeObjectSchema({
+                properties: {
+                    hasRateBenefit: { type: coda.ValueType.Boolean },
+                    hasPaymentBenefit: { type: coda.ValueType.Boolean },
+                    monthlyBenefit: { type: coda.ValueType.Number },
+                    annualBenefit: { type: coda.ValueType.Number },
+                    breakEvenTimeValue: { type: coda.ValueType.Number },
+                    benefitScore: { type: coda.ValueType.Number },
+                },
+            }),
+            debtConsolidation: coda.makeObjectSchema({
+                properties: {
+                    monthlySavings: { type: coda.ValueType.Number },
+                    interestRateSavings: { type: coda.ValueType.Number },
+                    totalInterestSaved: { type: coda.ValueType.Number },
+                    taxDeductibleInterest: { type: coda.ValueType.Boolean },
+                    breakevenMonths: { type: coda.ValueType.Number },
+                    effectiveAPR: { type: coda.ValueType.Number },
+                },
+            }),
+            investmentAnalysis: coda.makeObjectSchema({
+                properties: {
+                    scenarios: {
+                        type: coda.ValueType.Array,
+                        items: coda.makeObjectSchema({
+                            properties: {
+                                scenario: { type: coda.ValueType.String },
+                                fiveYearReturn: { type: coda.ValueType.Number },
+                                tenYearReturn: { type: coda.ValueType.Number },
+                                breakevenYears: { type: coda.ValueType.Number },
+                                effectiveReturn: { type: coda.ValueType.Number },
+                                monthlySavingsGrowth: { type: coda.ValueType.Number },
+                            },
+                        }),
+                    },
+                    recommendedStrategy: { type: coda.ValueType.String },
+                },
+            }),
+            taxImpact: coda.makeObjectSchema({
+                properties: {
+                    deductibleInterestChange: { type: coda.ValueType.Number },
+                    deductibleClosingCosts: { type: coda.ValueType.Number },
+                    taxBenefit: { type: coda.ValueType.Number },
+                    cashOutTaxImplications: { type: coda.ValueType.String },
+                    longTermTaxStrategy: { type: coda.ValueType.String },
+                },
+            }),
             recommendations: { type: coda.ValueType.Array, items: { type: coda.ValueType.String } },
         },
     }),
@@ -1351,7 +1489,7 @@ exports.pack.addFormula({
             // Tax Impact Analysis
             const taxImpact = analyzeTaxImpact(currentBalance, cashOutAmount, closingCosts, currentRate, newRate);
             // Generate Recommendations
-            const recommendations = generateRefinanceRecommendations(standardRefinance, cashOutRefinance, breakEvenAnalysis, netTangibleBenefit);
+            const recommendations = (0, analysisHelpers_1.generateRefinanceRecommendations)(standardRefinance, cashOutRefinance, breakEvenAnalysis, netTangibleBenefit);
             return {
                 standardRefinance,
                 cashOutRefinance,
@@ -1378,7 +1516,7 @@ function analyzeStandardRefinance(currentBalance, currentRate, currentPayment, n
         paymentReduction: (monthlySavings / currentPayment) * 100,
         rateReduction: (currentRate - newRate) * 100,
         closingCosts,
-        apr: calculateAPR(currentBalance, newRate, closingCosts, remainingTerm),
+        apr: (0, analysisHelpers_1.calculateAPR)(currentBalance, newRate, closingCosts, remainingTerm),
     };
 }
 // ------------------------------------------------------------
@@ -1390,7 +1528,7 @@ function analyzeCashOutRefinance(currentBalance, currentRate, newRate, cashOutAm
     // Calculate cost of cash out
     const baseRefinancePayment = calculateMonthlyPayment(currentBalance + closingCosts, newRate, 360);
     const cashOutCost = monthlyPayment - baseRefinancePayment;
-    const effectiveRate = calculateEffectiveRate(cashOutAmount, cashOutCost, 360);
+    const effectiveRate = (0, analysisHelpers_1.calculateEffectiveRate)(cashOutAmount, cashOutCost, 360);
     return {
         newBalance,
         ltv,
@@ -1398,7 +1536,7 @@ function analyzeCashOutRefinance(currentBalance, currentRate, newRate, cashOutAm
         cashOutCost,
         effectiveRate,
         breakEvenMonths: Math.ceil(closingCosts / (cashOutAmount * 0.005)), // Simplified ROI calculation
-        riskAssessment: assessCashOutRisk(ltv, newRate - currentRate, cashOutAmount / propertyValue),
+        riskAssessment: (0, analysisHelpers_1.assessCashOutRisk)(ltv, newRate - currentRate, cashOutAmount / propertyValue),
     };
 }
 function analyzeTermModification(currentBalance, currentRate, newRate, remainingTerm) {
@@ -1433,7 +1571,7 @@ function analyzeBreakEven(currentPayment, newPayment, closingCosts, cashOutAmoun
         annualSavings: monthlySavings * 12,
         fiveYearSavings: (monthlySavings * 60) - closingCosts,
         tenYearSavings: (monthlySavings * 120) - closingCosts,
-        breakevenAnalysis: generateBreakEvenTimeline(closingCosts, monthlySavings, 60),
+        breakevenAnalysis: (0, analysisHelpers_1.generateBreakEvenTimeline)(closingCosts, monthlySavings, 60),
     };
 }
 function analyzeNetTangibleBenefit(currentRate, newRate, currentPayment, newPayment, breakEvenMonths, cashOutAmount) {
@@ -1445,8 +1583,8 @@ function analyzeNetTangibleBenefit(currentRate, newRate, currentPayment, newPaym
         hasPaymentBenefit: paymentReduction > 0,
         monthlyBenefit,
         annualBenefit: monthlyBenefit * 12,
-        breakEvenTimeValue: calculateTimeValue(breakEvenMonths, monthlyBenefit),
-        benefitScore: calculateBenefitScore(rateReduction, paymentReduction, breakEvenMonths, cashOutAmount),
+        breakEvenTimeValue: (0, analysisHelpers_1.calculateTimeValue)(breakEvenMonths, monthlyBenefit),
+        benefitScore: (0, analysisHelpers_1.calculateBenefitScore)(rateReduction, paymentReduction, breakEvenMonths, cashOutAmount),
     };
 }
 function analyzeDebtConsolidation(cashOutAmount, currentBalance, newRate, closingCosts) {
@@ -1460,7 +1598,7 @@ function analyzeDebtConsolidation(cashOutAmount, currentBalance, newRate, closin
         totalInterestSaved: (creditCardPayment * 360) - (mortgagePayment * 360),
         taxDeductibleInterest: true,
         breakevenMonths: Math.ceil(closingCosts / (creditCardPayment - mortgagePayment)),
-        effectiveAPR: calculateEffectiveAPR(cashOutAmount, closingCosts, newRate, 360),
+        effectiveAPR: (0, analysisHelpers_1.calculateEffectiveAPR)(cashOutAmount, closingCosts, newRate, 360),
     };
 }
 function analyzeInvestmentPotential(cashOutAmount, newRate, monthlySavings) {
@@ -1472,13 +1610,13 @@ function analyzeInvestmentPotential(cashOutAmount, newRate, monthlySavings) {
     return {
         scenarios: investmentScenarios.map(scenario => ({
             scenario: scenario.name,
-            fiveYearReturn: calculateInvestmentReturn(cashOutAmount, scenario.rate, 5),
-            tenYearReturn: calculateInvestmentReturn(cashOutAmount, scenario.rate, 10),
-            breakevenYears: calculateInvestmentBreakeven(cashOutAmount, newRate, scenario.rate),
+            fiveYearReturn: (0, analysisHelpers_1.calculateInvestmentReturn)(cashOutAmount, scenario.rate, 5),
+            tenYearReturn: (0, analysisHelpers_1.calculateInvestmentReturn)(cashOutAmount, scenario.rate, 10),
+            breakevenYears: (0, analysisHelpers_1.calculateInvestmentBreakeven)(cashOutAmount, newRate, scenario.rate),
             effectiveReturn: scenario.rate - newRate,
-            monthlySavingsGrowth: calculateSavingsGrowth(monthlySavings, scenario.rate, 10),
+            monthlySavingsGrowth: (0, analysisHelpers_1.calculateSavingsGrowth)(monthlySavings, scenario.rate, 10),
         })),
-        recommendedStrategy: recommendInvestmentStrategy(newRate, cashOutAmount),
+        recommendedStrategy: (0, analysisHelpers_1.recommendInvestmentStrategy)(newRate, cashOutAmount),
     };
 }
 function analyzeTaxImpact(currentBalance, cashOutAmount, closingCosts, currentRate, newRate) {
@@ -1488,9 +1626,9 @@ function analyzeTaxImpact(currentBalance, cashOutAmount, closingCosts, currentRa
     return {
         deductibleInterestChange: newYearInterest - currentYearInterest,
         deductibleClosingCosts,
-        taxBenefit: calculateTaxBenefit(newYearInterest, currentYearInterest, 0.25), // Assume 25% tax bracket
-        cashOutTaxImplications: assessCashOutTaxImplications(cashOutAmount),
-        longTermTaxStrategy: recommendTaxStrategy(newYearInterest, cashOutAmount),
+        taxBenefit: (0, analysisHelpers_1.calculateTaxBenefit)(newYearInterest, currentYearInterest, 0.25), // Assume 25% tax bracket
+        cashOutTaxImplications: (0, analysisHelpers_1.assessCashOutTaxImplications)(cashOutAmount),
+        longTermTaxStrategy: (0, analysisHelpers_1.recommendTaxStrategy)(newYearInterest, cashOutAmount),
     };
 }
 // ------------------------------------------------------------
@@ -1540,7 +1678,7 @@ exports.pack.addFormula({
                 { type: "Term Reduction", rate: currentRate - 0.0025, term: 180 },
             ];
             return scenarios.map(scenario => {
-                const analysis = analyzeRefinanceScenario(currentBalance, currentRate, scenario.rate, propertyValue, monthlyIncome, scenario.cashOut, scenario.term);
+                const analysis = (0, analysisHelpers_1.analyzeRefinanceScenario)(currentBalance, currentRate, scenario.rate, propertyValue, monthlyIncome, scenario.cashOut, scenario.term);
                 return {
                     scenarioType: scenario.type,
                     newPayment: analysis.payment,
@@ -1578,10 +1716,37 @@ exports.pack.addFormula({
     resultType: coda.ValueType.Object,
     schema: coda.makeObjectSchema({
         properties: {
-            lenderFees: { type: coda.ValueType.Object },
-            titleFees: { type: coda.ValueType.Object },
-            governmentFees: { type: coda.ValueType.Object },
-            prepaidItems: { type: coda.ValueType.Object },
+            lenderFees: coda.makeObjectSchema({
+                properties: {
+                    origination: { type: coda.ValueType.Number },
+                    underwriting: { type: coda.ValueType.Number },
+                    processing: { type: coda.ValueType.Number },
+                    discount: { type: coda.ValueType.Number },
+                },
+            }),
+            titleFees: coda.makeObjectSchema({
+                properties: {
+                    titleInsurance: { type: coda.ValueType.Number },
+                    lenderPolicy: { type: coda.ValueType.Number },
+                    settlement: { type: coda.ValueType.Number },
+                    recording: { type: coda.ValueType.Number },
+                    refinanceCredit: { type: coda.ValueType.Number },
+                },
+            }),
+            governmentFees: coda.makeObjectSchema({
+                properties: {
+                    transferTax: { type: coda.ValueType.Number },
+                    recordingFees: { type: coda.ValueType.Number },
+                    floodCert: { type: coda.ValueType.Number },
+                },
+            }),
+            prepaidItems: coda.makeObjectSchema({
+                properties: {
+                    prepaidInterest: { type: coda.ValueType.Number },
+                    escrowTax: { type: coda.ValueType.Number },
+                    escrowInsurance: { type: coda.ValueType.Number },
+                },
+            }),
             totalClosingCosts: { type: coda.ValueType.Number },
             apr: { type: coda.ValueType.Number },
             feesAsPercentage: { type: coda.ValueType.Number },
@@ -1590,10 +1755,10 @@ exports.pack.addFormula({
     }),
     execute: function (_a) {
         return __awaiter(this, arguments, void 0, function* ([loanAmount, propertyValue, isRefinance]) {
-            const lenderFees = calculateLenderFees(loanAmount, isRefinance);
-            const titleFees = calculateTitleFees(loanAmount, propertyValue, isRefinance);
-            const governmentFees = calculateGovernmentFees(loanAmount, propertyValue, isRefinance);
-            const prepaidItems = calculatePrepaidItems(loanAmount, propertyValue);
+            const lenderFees = (0, analysisHelpers_1.calculateLenderFees)(loanAmount, isRefinance);
+            const titleFees = (0, analysisHelpers_1.calculateTitleFees)(loanAmount, propertyValue, isRefinance);
+            const governmentFees = (0, analysisHelpers_1.calculateGovernmentFees)(loanAmount, propertyValue, isRefinance);
+            const prepaidItems = (0, analysisHelpers_1.calculatePrepaidItems)(loanAmount, propertyValue);
             const totalClosingCosts = Object.values(lenderFees).reduce((a, b) => a + b, 0) +
                 Object.values(titleFees).reduce((a, b) => a + b, 0) +
                 Object.values(governmentFees).reduce((a, b) => a + b, 0) +
@@ -1604,9 +1769,9 @@ exports.pack.addFormula({
                 governmentFees,
                 prepaidItems,
                 totalClosingCosts,
-                apr: calculateAPRWithFees(loanAmount, 0.05, totalClosingCosts, 360),
+                apr: (0, analysisHelpers_1.calculateAPRWithFees)(loanAmount, 0.05, totalClosingCosts, 360),
                 feesAsPercentage: (totalClosingCosts / loanAmount) * 100,
-                negotiationTargets: identifyNegotiableItems(lenderFees, titleFees),
+                negotiationTargets: (0, analysisHelpers_1.identifyNegotiableItems)(lenderFees, titleFees),
             };
         });
     },
@@ -1636,25 +1801,54 @@ exports.pack.addFormula({
     resultType: coda.ValueType.Object,
     schema: coda.makeObjectSchema({
         properties: {
-            standardPayment: { type: coda.ValueType.Object },
-            biweeklyPayment: { type: coda.ValueType.Object },
-            extraPaymentScenarios: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
-            oneTimePayments: { type: coda.ValueType.Array, items: { type: coda.ValueType.Object } },
-            optimizedStrategy: { type: coda.ValueType.Object },
+            standardPayment: coda.makeObjectSchema({
+                properties: {
+                    payment: { type: coda.ValueType.Number },
+                    termMonths: { type: coda.ValueType.Number },
+                },
+            }),
+            biweeklyPayment: coda.makeObjectSchema({
+                properties: { payment: { type: coda.ValueType.Number } },
+            }),
+            extraPaymentScenarios: {
+                type: coda.ValueType.Array,
+                items: coda.makeObjectSchema({
+                    properties: {
+                        extra: { type: coda.ValueType.Number },
+                        newPayment: { type: coda.ValueType.Number },
+                        acceleration: { type: coda.ValueType.Number },
+                    },
+                }),
+            },
+            oneTimePayments: {
+                type: coda.ValueType.Array,
+                items: coda.makeObjectSchema({
+                    properties: {
+                        amount: { type: coda.ValueType.Number },
+                        monthsReduced: { type: coda.ValueType.Number },
+                    },
+                }),
+            },
+            optimizedStrategy: coda.makeObjectSchema({
+                properties: {
+                    strategy: { type: coda.ValueType.String },
+                    expectedSavings: { type: coda.ValueType.Number },
+                },
+            }),
         },
     }),
     execute: function (_a) {
         return __awaiter(this, arguments, void 0, function* ([loanAmount, interestRate, term]) {
-            const standardPayment = calculateStandardPayment(loanAmount, interestRate, term);
-            const biweeklyPayment = calculateBiweeklyPayment(loanAmount, interestRate, term);
-            const extraPaymentScenarios = [100, 250, 500].map(extra => analyzeExtraPayment(loanAmount, interestRate, term, extra));
-            const oneTimePayments = [5000, 10000, 25000].map(amount => analyzeOneTimePayment(loanAmount, interestRate, term, amount));
+            const standardPayment = (0, analysisHelpers_1.calculateStandardPayment)(loanAmount, interestRate, term);
+            const biweeklyPayment = (0, analysisHelpers_1.calculateBiweeklyPayment)(loanAmount, interestRate, term);
+            const extraPaymentScenarios = [100, 250, 500].map(extra => (0, analysisHelpers_1.analyzeExtraPayment)(loanAmount, interestRate, term, extra));
+            const oneTimePayments = [5000, 10000, 25000].map(amount => (0, analysisHelpers_1.analyzeOneTimePayment)(loanAmount, interestRate, term, amount));
             return {
                 standardPayment,
                 biweeklyPayment,
                 extraPaymentScenarios,
                 oneTimePayments,
-                optimizedStrategy: recommendOptimalStrategy(loanAmount, interestRate, term, standardPayment.payment),
+                optimizedStrategy: (0, analysisHelpers_1.recommendOptimalStrategy)(loanAmount, interestRate, term, standardPayment.payment),
             };
         });
     },

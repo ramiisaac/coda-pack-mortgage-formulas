@@ -1,100 +1,98 @@
 <!-- Coda Pack for Mortgage Loan Originators -->
 
-# Coda Pack for Mortgage Loan Originators
+# Coda MLO Pack
 
-A powerful Coda Pack that helps mortgage loan originators and real estate investors analyze deals, calculate mortgage payments, and evaluate investment properties.
+Advanced mortgage + real estate analysis Pack for loan originators and investors.
 
-## Features
+## Key Capabilities (Implemented)
 
-### 1. Mortgage Calculations
-- Calculate monthly payments for various mortgage types:
-  - Fixed-rate mortgages (15 and 30 year)
-  - Adjustable-rate mortgages (3/1, 5/1, 7/1, 10/1 ARM)
-  - Interest-only ARMs
-- Generate complete amortization schedules
-- Calculate APR and total interest paid
-- Support for rate adjustments and cap structures
+- Mortgage program engine (fixed, ARM, interest-only variants)
+- Amortization timelines & payment scenario comparisons
+- Refinance analysis (rate/term, cash-out, break-even, benefit scoring)
+- Risk & qualification scoring (DTI, LTV, reserves, credit)
+- HELOC + ARM scenario modeling
+- Property value projections with volatility
+- Closing cost + fee decomposition
+- Advanced payment strategy evaluation (biweekly, extra, lump sum)
 
+## Architecture
 
-### 2. Deal Analysis
-- Evaluate real estate investment opportunities
-- Calculate key metrics:
-  - Monthly property expenses
-  - Property income and cash flow
-  - Down payment requirements
-  - Post-deal financial position
-  - Survival months without income
-  - Cash reserves relative to escrow
+Layered to keep Pack code thin:
 
-### 3. Property Analysis
-- Price per square foot calculations
-- Monthly expense breakdowns
-- Property tax and insurance calculations
-- HOA fee handling
-- Rental income projections
+````markdown
+lib (pure domain logic)
+├─ common (types, utils)
+├─ mortgages (config + amortization)
+├─ properties
+├─ investors
+├─ deals
+└─ analysis (refinance / risk / fee / projection helpers)
+pack (Coda integration)
+├─ pack.ts (formulas & formats)
+├─ helpers.ts (format strategies)
+├─ schemas.ts
+└─ README.MD
 
-## Implementation Plan
+````
 
-### Phase 1: Core Formulas
+## Recent Refactor
 
-1. **Mortgage Calculations**
-   - `CalculateMonthlyPayment`: Basic mortgage payment calculator
-   - `GenerateAmortizationSchedule`: Detailed payment breakdown
-   - `CalculateAdjustableRates`: ARM payment projections
+analysisHelpers moved from src/pack → src/lib/analysis for a clean separation of business logic.
 
-2. **Property Analysis**
-   - `AnalyzeProperty`: Property metrics and calculations
-   - `CalculateExpenses`: Monthly expense projections
-   - `ProjectRentalIncome`: Income analysis
+## Planned Enhancements
 
-3. **Deal Analysis**
-   - `AnalyzeDeal`: Complete deal evaluation
-   - `CalculateCashflow`: Monthly cash flow projections
-   - `AssessRisks`: Risk metrics and survival calculations
+- Additional domain modules: assets, liabilities, taxes, cashFlows
+- Sync tables (Properties, Deals, Investors) once external data ingestion defined
+- Modularize pack.ts into multiple domain registration files
+- Add comprehensive unit tests around analysis edge cases
 
-### Phase 2: Sync Tables
+## Development
 
-1. **Properties Table**
-   ```typescript
-   interface Property {
-     address: string;
-     price: number;
-     sqft: number;
-     monthlyRent: number;
-     // ... other property fields
-   }
-   ```
+Install deps:
 
-2. **Deals Table**
-   ```typescript
-   interface Deal {
-     property: Property;
-     mortgage: Mortgage;
-     metrics: DealMetrics;
-     // ... other deal fields
-   }
-   ```
+```bash
+pnpm install
+```
 
-3. **Investors Table**
-   ```typescript
-   interface Investor {
-     name: string;
-     qualifications: MortgageQualifications;
-     financials: InvestorFinancials;
-   }
-   ```
+Build:
 
-### Phase 3: Column Formats
+```bash
+pnpm build
+```
 
-1. **Property Formats**
-   - Address formatter
-   - Price formatter
-   - Square footage formatter
+Watch:
 
-2. **Financial Formats**
-   - Currency formatter with optional decimals
-   - Percentage formatter
-   - Payment schedule formatter
+```bash
+pnpm run watch
+```
+
+Upload (after configuring secure API key handling outside repo):
+
+```bash
+pnpm run upload
+```
+
+## Import Paths
+
+Configured via tsconfig path aliases:
+
+- `@lib/*` → `src/lib/*`
+- `@pack/*` → `src/pack/*`
+
+## Contribution Guidelines
+
+- Place all new calculation logic in lib
+- Keep pack formula executors declarative
+- Explicit schemas (no opaque any / unstructured objects)
+- Add tests for non-trivial financial math
+
+## Security Note
+
+Remove API keys from committed .coda.json files before public distribution.
+
+## License
+
+ISC
 
 ### Phase 4: Actions
 
@@ -110,8 +108,7 @@ A powerful Coda Pack that helps mortgage loan originators and real estate invest
 
 ## Usage Examples
 
-
-```
+```plaintext
 mlo
 ├─ .DS_Store
 ├─ .eslintrc
