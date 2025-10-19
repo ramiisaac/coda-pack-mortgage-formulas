@@ -19,4 +19,3 @@ export declare class NumberFormatContext {
     setStrategy(strategy: NumberFormatterStrategy): void;
     executeStrategy(value: number, decimals?: number): string;
 }
-//# sourceMappingURL=helpers.d.ts.map

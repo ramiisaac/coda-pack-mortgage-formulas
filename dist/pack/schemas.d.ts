@@ -1,39 +1,6 @@
 import * as coda from "@codahq/packs-sdk";
-export declare const BorrowerSchema: {
-    readonly properties: {
-        readonly id: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly name: {
-            readonly type: coda.ValueType.String;
-        };
-        readonly email: {
-            readonly type: coda.ValueType.String;
-        };
-    };
-    readonly displayProperty: "name";
-    readonly idProperty: "id";
-} & {
-    identity?: coda.Identity;
-    type: coda.ValueType.Object;
-};
-export declare const LoanSchema: {
-    readonly properties: {
-        readonly id: {
-            readonly type: coda.ValueType.Number;
-        };
-    };
-    readonly displayProperty: "id";
-    readonly idProperty: "id";
-} & {
-    identity?: coda.Identity;
-    type: coda.ValueType.Object;
-};
 export declare const PropertySchema: {
     readonly properties: {
-        readonly id: {
-            readonly type: coda.ValueType.Number;
-        };
         readonly address: {
             readonly type: coda.ValueType.String;
         };
@@ -55,9 +22,48 @@ export declare const PropertySchema: {
         readonly pricePerSqft: {
             readonly type: coda.ValueType.Number;
         };
+        readonly monthlyHOA: {
+            readonly type: coda.ValueType.Number;
+            readonly codaType: coda.ValueHintType.Currency;
+            readonly required: false;
+        };
+        readonly fairValue: {
+            readonly type: coda.ValueType.Number;
+        };
     };
     readonly displayProperty: "address";
-    readonly idProperty: "id";
+} & {
+    identity?: coda.Identity;
+    type: coda.ValueType.Object;
+};
+export declare const InvestorSchema: {
+    readonly properties: {
+        readonly name: {
+            readonly type: coda.ValueType.String;
+        };
+        readonly cash: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly annualIncome: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly taxRate: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly monthlyFixedExpense: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly monthlyVariableExpense: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly monthlyPreTaxIncome: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly monthlyPostTaxIncome: {
+            readonly type: coda.ValueType.Number;
+        };
+    };
+    readonly displayProperty: "name";
 } & {
     identity?: coda.Identity;
     type: coda.ValueType.Object;
@@ -85,29 +91,42 @@ export declare const MortgageSchema: {
     identity?: coda.Identity;
     type: coda.ValueType.Object;
 };
-export declare const InvestorSchema: {
-    readonly properties: {
-        readonly name: {
-            readonly type: coda.ValueType.String;
-        };
-        readonly cash: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly monthlyIncome: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly monthlyExpenses: {
-            readonly type: coda.ValueType.Number;
-        };
-    };
-    readonly displayProperty: "name";
-} & {
-    identity?: coda.Identity;
-    type: coda.ValueType.Object;
-};
 export declare const DealSchema: {
     readonly properties: {
-        readonly id: {
+        readonly downPayment: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly annualPercentRate: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly monthlyPropertyIncome: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly discountedPropertyIncome: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly monthlyPropertyExpense: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly postDealOverallFixedExpense: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly postDealOverallMonthlyIncome: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly postDealOverallMonthlySavings: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly postDealCash: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly postDealCashPerEscrowInMonths: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly noIncomePaymentSurvivingMonths: {
+            readonly type: coda.ValueType.Number;
+        };
+        readonly noIncomeLifeSurvivingMonths: {
             readonly type: coda.ValueType.Number;
         };
         readonly mortgage: {
@@ -129,120 +148,12 @@ export declare const DealSchema: {
                     readonly type: coda.ValueType.Number;
                 };
             };
-        };
-        readonly downPayment: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly monthlyPropertyExpense: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly monthlyPropertyIncome: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly postDealCash: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly annualPercentRate: {
-            readonly type: coda.ValueType.Number;
+            readonly displayProperty: "loanAmount";
+            readonly identity?: coda.Identity;
         };
     };
-    readonly displayProperty: "postDealCash";
-    readonly idProperty: "id";
+    readonly displayProperty: "downPayment";
 } & {
     identity?: coda.Identity;
     type: coda.ValueType.Object;
 };
-export declare const LiabilitySchema: {
-    readonly properties: {
-        readonly id: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly type: {
-            readonly type: coda.ValueType.String;
-        };
-        readonly amount: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly interestRate: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly monthlyPayment: {
-            readonly type: coda.ValueType.Number;
-        };
-    };
-    readonly displayProperty: "type";
-    readonly idProperty: "id";
-} & {
-    identity?: coda.Identity;
-    type: coda.ValueType.Object;
-};
-export declare const IncomeSchema: {
-    readonly properties: {
-        readonly id: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly source: {
-            readonly type: coda.ValueType.String;
-        };
-        readonly amount: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly frequency: {
-            readonly type: coda.ValueType.String;
-        };
-    };
-    readonly displayProperty: "source";
-    readonly idProperty: "id";
-} & {
-    identity?: coda.Identity;
-    type: coda.ValueType.Object;
-};
-export declare const REOSchema: {
-    readonly properties: {
-        readonly id: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly address: {
-            readonly type: coda.ValueType.String;
-        };
-        readonly purchasePrice: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly currentValue: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly mortgageBalance: {
-            readonly type: coda.ValueType.Number;
-        };
-    };
-    readonly displayProperty: "address";
-    readonly idProperty: "id";
-} & {
-    identity?: coda.Identity;
-    type: coda.ValueType.Object;
-};
-export declare const LoanScenarioSchema: {
-    readonly properties: {
-        readonly id: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly scenarioName: {
-            readonly type: coda.ValueType.String;
-        };
-        readonly loanAmount: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly interestRate: {
-            readonly type: coda.ValueType.Number;
-        };
-        readonly term: {
-            readonly type: coda.ValueType.Number;
-        };
-    };
-    readonly displayProperty: "scenarioName";
-    readonly idProperty: "id";
-} & {
-    identity?: coda.Identity;
-    type: coda.ValueType.Object;
-};
-//# sourceMappingURL=schemas.d.ts.map

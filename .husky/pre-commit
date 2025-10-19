@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Generate fresh docs (markdown) and stage them if changed
+echo "[pre-commit] Generating markdown docs..."
+pnpm run generate:docs >/dev/null 2>&1 || { echo "Docs generation failed"; exit 1; }
+if [ -n "$(git status --porcelain docs)" ]; then
+	git add docs
+	echo "[pre-commit] Updated docs staged."
+fi
+
+# Run lint-staged if configured, else fallback to lint
+if [ -f .lintstagedrc ] || grep -q 'lint-staged' package.json 2>/dev/null; then
+	npx lint-staged || exit 1
+else
+	pnpm lint || exit 1
+fi

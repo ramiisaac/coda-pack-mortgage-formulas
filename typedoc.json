@@ -1,0 +1,13 @@
+{
+  "entryPoints": ["src/lib/index.ts", "src/pack/pack.ts"],
+  "excludeExternals": true,
+  "excludePrivate": true,
+  "tsconfig": "tsconfig.typedoc.json",
+  "readme": "none",
+  "plugin": ["typedoc-plugin-markdown"],
+  "out": "docs",
+  "githubPages": false,
+  "hideBreadcrumbs": true,
+  "hidePageTitle": true,
+  "sort": ["source-order"]
+}

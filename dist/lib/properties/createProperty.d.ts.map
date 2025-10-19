@@ -1,1 +1,1 @@
-{"version":3,"file":"createProperty.d.ts","sourceRoot":"","sources":["../../../src/lib/properties/createProperty.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,QAAQ,EAAE,aAAa,EAAE,MAAM,SAAS,CAAC;AAGlD,eAAO,MAAM,cAAc,GAAI,eAAe,aAAa,KAAG,QA2B7D,CAAC"}
+{"version":3,"file":"createProperty.d.ts","sourceRoot":"","sources":["../../../src/lib/properties/createProperty.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,QAAQ,EAAE,aAAa,EAAE,MAAM,SAAS,CAAC;AAKlD,eAAO,MAAM,cAAc,GAAI,eAAe,aAAa,KAAG,QAsC7D,CAAC"}

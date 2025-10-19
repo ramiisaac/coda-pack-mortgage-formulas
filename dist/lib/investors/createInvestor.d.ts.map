@@ -1,1 +1,1 @@
-{"version":3,"file":"createInvestor.d.ts","sourceRoot":"","sources":["../../../src/lib/investors/createInvestor.ts"],"names":[],"mappings":"AAGA,OAAO,EAAE,QAAQ,EAAE,aAAa,EAAE,MAAM,SAAS,CAAC;AAElD;;;;GAIG;AACH,eAAO,MAAM,cAAc,GAAI,eAAe,aAAa,KAAG,QAW7D,CAAC"}
+{"version":3,"file":"createInvestor.d.ts","sourceRoot":"","sources":["../../../src/lib/investors/createInvestor.ts"],"names":[],"mappings":"AAGA,OAAO,EAAE,QAAQ,EAAE,aAAa,EAAE,MAAM,SAAS,CAAC;AAKlD;;;;GAIG;AACH,eAAO,MAAM,cAAc,GAAI,eAAe,aAAa,KAAG,QAuB7D,CAAC"}

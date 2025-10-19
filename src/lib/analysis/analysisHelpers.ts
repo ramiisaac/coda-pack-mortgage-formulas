@@ -1,4 +1,9 @@
 // Moved from src/pack/analysisHelpers.ts to enforce domain logic in lib layer.
+import { 
+  DEAL_CONSTANTS, 
+  ANALYSIS_CONSTANTS, 
+  PAYMENT_CALCULATION_CONSTANTS 
+} from '../config/constants';
 
 export interface CreditAnalysis { scoreAdjustment: number; category: string; recommendations: string[]; }
 
@@ -9,22 +14,25 @@ export function analyzeCreditProfile(creditScore: number): CreditAnalysis {
   else if (creditScore >= 680) scoreAdjustment = 5;
   else if (creditScore >= 640) scoreAdjustment = -5;
   else scoreAdjustment = -15;
+  
   const category = creditScore >= 720 ? "Prime" : creditScore >= 660 ? "Near Prime" : "Sub Prime";
   return { scoreAdjustment, category, recommendations: [] };
 }
 
 export function calculateRequiredReserves(occupancyType: string, loanAmount: number): number {
-  const base = loanAmount < 500000 ? 2 : 4; // months
-  if (occupancyType === "Investment") return base + 2;
+  const base = loanAmount < 500000 ? ANALYSIS_CONSTANTS.RESERVE_BASE_MONTHS : ANALYSIS_CONSTANTS.INVESTMENT_RESERVE_MONTHS;
+  if (occupancyType === "Investment") return base + ANALYSIS_CONSTANTS.RESERVE_BASE_MONTHS;
   if (occupancyType === "Secondary") return base + 1;
   return base;
 }
 
 export function calculateMaxLoanAmount(monthlyIncome: number, monthlyDebts: number, creditScore: number, _downPayment: number): number {
-  const allowableDTI = creditScore > 739 ? 0.47 : creditScore > 699 ? 0.45 : 0.43;
+  const allowableDTI = creditScore > 739 ? DEAL_CONSTANTS.PRIME_DTI_RATIO : 
+                      creditScore > 699 ? DEAL_CONSTANTS.NEAR_PRIME_DTI_RATIO : 
+                      DEAL_CONSTANTS.DEFAULT_DTI_RATIO;
   const maxMonthlyPayment = monthlyIncome * allowableDTI - monthlyDebts;
   // Assume 6% rate, 30 year term for rough back-solve (simplified)
-  const r = 0.06 / 12;
+  const r = 0.06 / PAYMENT_CALCULATION_CONSTANTS.MONTHS_PER_YEAR;
   const n = 360;
   return (maxMonthlyPayment * (Math.pow(1 + r, n) - 1)) / (r * Math.pow(1 + r, n));
 }
@@ -34,14 +42,17 @@ export function generateBreakEvenTimeline(closingCosts: number, monthlySavings: 
   let cumulative = 0;
   for (let m = 1; m <= months; m++) {
     cumulative += monthlySavings;
-    timeline.push({ month: m, cumulativeSavings: cumulative, remainingToBreakEven: Math.max(0, closingCosts - cumulative) });
+    timeline.push({ 
+      month: m, 
+      cumulativeSavings: cumulative, 
+      remainingToBreakEven: Math.max(0, closingCosts - cumulative) 
+    });
   }
   return timeline;
 }
 
 export function calculateTimeValue(months: number, monthlyBenefit: number): number {
-  // Simple PV with 4% annual discount rate
-  const r = 0.04 / 12;
+  const r = ANALYSIS_CONSTANTS.DISCOUNT_RATE_MONTHLY;
   let pv = 0;
   for (let m = 1; m <= months; m++) {
     pv += monthlyBenefit / Math.pow(1 + r, m);
@@ -92,7 +103,7 @@ export function assessCashOutTaxImplications(cashOutAmount: number): string {
   return "Standard cash-out treatment";
 }
 
-export function recommendTaxStrategy(newYearInterest: number, cashOutAmount: number): string {
+export function recommendTaxStrategy(_newYearInterest: number, cashOutAmount: number): string {
   if (cashOutAmount > 0) return "Track use of funds for potential deductibility";
   return "Maintain documentation of interest payments";
 }
@@ -101,8 +112,8 @@ export function analyzeRefinanceScenario(
   currentBalance: number,
   currentRate: number,
   scenarioRate: number,
-  propertyValue: number,
-  monthlyIncome: number,
+  _propertyValue: number,
+  _monthlyIncome: number,
   cashOut: number = 0,
   term: number = 360
 ): any {
@@ -209,13 +220,13 @@ export function analyzeOneTimePayment(loanAmount: number, interestRate: number, 
   return { amount, monthsReduced };
 }
 
-export function recommendOptimalStrategy(loanAmount: number, interestRate: number, termMonths: number, basePayment: number): any {
+export function recommendOptimalStrategy(_loanAmount: number, _interestRate: number, _termMonths: number, basePayment: number): any {
   return { strategy: "Make biweekly + small extra", expectedSavings: basePayment * 12 * 0.05 };
 }
 
 // Generic mortgage monthly payment helper reused above
 export function calculateMonthlyPayment(principal: number, annualRate: number, termMonths: number): number {
-  const r = annualRate / 12;
+  const r = annualRate / PAYMENT_CALCULATION_CONSTANTS.MONTHS_PER_YEAR;
   return principal * (r * Math.pow(1 + r, termMonths)) / (Math.pow(1 + r, termMonths) - 1);
 }
 

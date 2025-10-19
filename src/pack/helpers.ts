@@ -7,31 +7,30 @@ export class NumberFormatterStrategy {
 
 export class CurrencyFormatter extends NumberFormatterStrategy {
     format(value: number, decimals: number = 2): string {
-        return new Intl.NumberFormat('en-US', {
+        if (Number.isNaN(value)) return '';
+        return value.toLocaleString(undefined, {
             style: 'currency',
             currency: 'USD',
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals,
-        }).format(value);
+        });
     }
 }
 
 export class PercentageFormatter extends NumberFormatterStrategy {
-    format(value: number): string {
-        return new Intl.NumberFormat('en-US', {
-            style: 'percent',
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-        }).format(value);
+    format(value: number, decimals: number = 2): string {
+        if (Number.isNaN(value)) return '';
+        return `${(value * 100).toFixed(decimals)}%`;
     }
 }
 
 export class StandardNumberFormatter extends NumberFormatterStrategy {
     format(value: number, decimals: number = 2): string {
-        return new Intl.NumberFormat('en-US', {
+        if (Number.isNaN(value)) return '';
+        return Number(value).toLocaleString(undefined, {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals,
-        }).format(value);
+        });
     }
 }
 

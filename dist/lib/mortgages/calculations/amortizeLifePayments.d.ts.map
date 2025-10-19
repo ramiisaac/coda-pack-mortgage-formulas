@@ -1,1 +1,1 @@
-{"version":3,"file":"amortizeLifePayments.d.ts","sourceRoot":"","sources":["../../../../src/lib/mortgages/calculations/amortizeLifePayments.ts"],"names":[],"mappings":"AAEA,OAAO,EAAE,aAAa,EAAE,qBAAqB,EAAE,MAAM,UAAU,CAAC;AAOhE,eAAO,MAAM,oBAAoB,GAAI,eAAe,aAAa,KAAG,qBAAqB,EAyDxF,CAAC"}
+{"version":3,"file":"amortizeLifePayments.d.ts","sourceRoot":"","sources":["../../../../src/lib/mortgages/calculations/amortizeLifePayments.ts"],"names":[],"mappings":"AAEA,OAAO,EAAE,aAAa,EAAE,qBAAqB,EAAE,MAAM,UAAU,CAAC;AAchE,eAAO,MAAM,oBAAoB,GAAI,eAAe,aAAa,KAAG,qBAAqB,EAGxF,CAAC"}

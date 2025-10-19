@@ -44,3 +44,58 @@ This directory contains the core logic for the MLO application.
 ## Moving Logic From Pack
 
 All business and math helpers belong in the lib. Pack should only compose formulas, schemas, and formatting.
+
+# Lib Layer Documentation
+
+## Overview
+
+The lib layer contains all pure, deterministic business logic for mortgage and real estate calculations. This layer is completely independent of the Coda SDK and has no side effects or I/O operations.
+
+## Directory Structure
+
+```
+lib/
+├── analysis/           # Financial analysis and calculations
+│   ├── analysisHelpers.ts
+│   └── index.ts
+├── common/            # Shared utilities and types
+│   ├── types.ts
+│   ├── utils.ts
+│   └── index.ts
+├── config/            # Configuration and constants
+│   ├── constants.ts
+│   ├── error-messages.ts
+│   ├── validation-rules.ts
+│   └── index.ts
+├── core/              # Core utilities and infrastructure
+│   ├── cache.ts
+│   ├── logger.ts
+│   ├── result.ts
+│   ├── validation-error.ts
+│   ├── validators.ts
+│   └── index.ts
+├── deals/             # Deal orchestration
+│   ├── createDeal.ts
+│   ├── types.ts
+│   └── index.ts
+├── investors/         # Investor domain
+│   ├── createInvestor.ts
+│   ├── types.ts
+│   └── index.ts
+├── mortgages/         # Mortgage calculations
+│   ├── calculations/
+│   │   ├── amortizeLifePayments.ts
+│   │   ├── amortizePeriodicPayments.ts
+│   │   ├── calculatePeriodicPayment.ts
+│   │   └── mortgagePayment.ts
+│   ├── config/
+│   │   └── mortgageProgramConfig.ts
+│   ├── createMortgage.ts
+│   ├── types.ts
+│   └── index.ts
+├── properties/        # Property domain
+│   ├── createProperty.ts
+│   ├── types.ts
+│   └── index.ts
+└── index.ts          # Main barrel export
+```

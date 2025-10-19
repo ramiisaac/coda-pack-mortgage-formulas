@@ -1,9 +1,8 @@
 // types.ts
 
-// Define TypeScript types used in your Pack
-export interface User {
-    id: number;
-    name: string;
-    email: string;
-}
+// Pack-layer supplemental types placeholder.
+// (Intentionally left minimal after pruning unused legacy User interface.)
+// Add future pack-only types here as needed.
+
+// ...no exported types currently required...
 

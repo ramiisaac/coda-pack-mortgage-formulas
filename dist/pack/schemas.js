@@ -33,30 +33,11 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LoanScenarioSchema = exports.REOSchema = exports.IncomeSchema = exports.LiabilitySchema = exports.DealSchema = exports.InvestorSchema = exports.MortgageSchema = exports.PropertySchema = exports.LoanSchema = exports.BorrowerSchema = void 0;
+exports.DealSchema = exports.MortgageSchema = exports.InvestorSchema = exports.PropertySchema = void 0;
 const coda = __importStar(require("@codahq/packs-sdk"));
-// Borrower Schema
-exports.BorrowerSchema = coda.makeObjectSchema({
-    properties: {
-        id: { type: coda.ValueType.Number },
-        name: { type: coda.ValueType.String },
-        email: { type: coda.ValueType.String },
-    },
-    displayProperty: "name",
-    idProperty: "id",
-});
-// Loan Schema
-exports.LoanSchema = coda.makeObjectSchema({
-    properties: {
-        id: { type: coda.ValueType.Number },
-    },
-    displayProperty: "id",
-    idProperty: "id",
-});
-// Property Schema (Used for Sync Table)
+// Property Schema
 exports.PropertySchema = coda.makeObjectSchema({
     properties: {
-        id: { type: coda.ValueType.Number },
         address: { type: coda.ValueType.String },
         askingPrice: { type: coda.ValueType.Number },
         sqft: { type: coda.ValueType.Number },
@@ -64,11 +45,26 @@ exports.PropertySchema = coda.makeObjectSchema({
         monthlyTax: { type: coda.ValueType.Number },
         monthlyInsurance: { type: coda.ValueType.Number },
         pricePerSqft: { type: coda.ValueType.Number },
+        monthlyHOA: { type: coda.ValueType.Number, codaType: coda.ValueHintType.Currency, required: false },
+        fairValue: { type: coda.ValueType.Number },
     },
     displayProperty: "address",
-    idProperty: "id",
 });
-// Mortgage Schema
+// Investor Schema
+exports.InvestorSchema = coda.makeObjectSchema({
+    properties: {
+        name: { type: coda.ValueType.String },
+        cash: { type: coda.ValueType.Number },
+        annualIncome: { type: coda.ValueType.Number },
+        taxRate: { type: coda.ValueType.Number },
+        monthlyFixedExpense: { type: coda.ValueType.Number },
+        monthlyVariableExpense: { type: coda.ValueType.Number },
+        monthlyPreTaxIncome: { type: coda.ValueType.Number },
+        monthlyPostTaxIncome: { type: coda.ValueType.Number },
+    },
+    displayProperty: "name",
+});
+// Mortgage Schema (subset for display)
 exports.MortgageSchema = coda.makeObjectSchema({
     properties: {
         loanAmount: { type: coda.ValueType.Number },
@@ -79,75 +75,22 @@ exports.MortgageSchema = coda.makeObjectSchema({
     },
     displayProperty: "loanAmount",
 });
-// Investor Schema
-exports.InvestorSchema = coda.makeObjectSchema({
-    properties: {
-        name: { type: coda.ValueType.String },
-        cash: { type: coda.ValueType.Number },
-        monthlyIncome: { type: coda.ValueType.Number },
-        monthlyExpenses: { type: coda.ValueType.Number },
-    },
-    displayProperty: "name",
-});
-// Deal Schema (Used for Sync Table)
+// Deal Schema
 exports.DealSchema = coda.makeObjectSchema({
     properties: {
-        id: { type: coda.ValueType.Number },
-        mortgage: { type: coda.ValueType.Object, properties: exports.MortgageSchema.properties },
         downPayment: { type: coda.ValueType.Number },
-        monthlyPropertyExpense: { type: coda.ValueType.Number },
-        monthlyPropertyIncome: { type: coda.ValueType.Number },
-        postDealCash: { type: coda.ValueType.Number },
         annualPercentRate: { type: coda.ValueType.Number },
+        monthlyPropertyIncome: { type: coda.ValueType.Number },
+        discountedPropertyIncome: { type: coda.ValueType.Number },
+        monthlyPropertyExpense: { type: coda.ValueType.Number },
+        postDealOverallFixedExpense: { type: coda.ValueType.Number },
+        postDealOverallMonthlyIncome: { type: coda.ValueType.Number },
+        postDealOverallMonthlySavings: { type: coda.ValueType.Number },
+        postDealCash: { type: coda.ValueType.Number },
+        postDealCashPerEscrowInMonths: { type: coda.ValueType.Number },
+        noIncomePaymentSurvivingMonths: { type: coda.ValueType.Number },
+        noIncomeLifeSurvivingMonths: { type: coda.ValueType.Number },
+        mortgage: Object.assign(Object.assign({}, exports.MortgageSchema), { type: coda.ValueType.Object }),
     },
-    displayProperty: "postDealCash",
-    idProperty: "id",
+    displayProperty: "downPayment",
 });
-// Liabilities Schema
-exports.LiabilitySchema = coda.makeObjectSchema({
-    properties: {
-        id: { type: coda.ValueType.Number },
-        type: { type: coda.ValueType.String },
-        amount: { type: coda.ValueType.Number },
-        interestRate: { type: coda.ValueType.Number },
-        monthlyPayment: { type: coda.ValueType.Number },
-    },
-    displayProperty: "type",
-    idProperty: "id",
-});
-// Income Schema
-exports.IncomeSchema = coda.makeObjectSchema({
-    properties: {
-        id: { type: coda.ValueType.Number },
-        source: { type: coda.ValueType.String },
-        amount: { type: coda.ValueType.Number },
-        frequency: { type: coda.ValueType.String },
-    },
-    displayProperty: "source",
-    idProperty: "id",
-});
-// Real Estate Owned (REO) Schema
-exports.REOSchema = coda.makeObjectSchema({
-    properties: {
-        id: { type: coda.ValueType.Number },
-        address: { type: coda.ValueType.String },
-        purchasePrice: { type: coda.ValueType.Number },
-        currentValue: { type: coda.ValueType.Number },
-        mortgageBalance: { type: coda.ValueType.Number },
-    },
-    displayProperty: "address",
-    idProperty: "id",
-});
-// Loan Scenarios Schema
-exports.LoanScenarioSchema = coda.makeObjectSchema({
-    properties: {
-        id: { type: coda.ValueType.Number },
-        scenarioName: { type: coda.ValueType.String },
-        loanAmount: { type: coda.ValueType.Number },
-        interestRate: { type: coda.ValueType.Number },
-        term: { type: coda.ValueType.Number },
-    },
-    displayProperty: "scenarioName",
-    idProperty: "id",
-});
-//# sourceMappingURL=schemas.js.map
