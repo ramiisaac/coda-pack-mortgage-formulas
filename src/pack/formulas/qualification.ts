@@ -34,12 +34,6 @@ export function registerQualificationFormulas(pack: coda.PackDefinitionBuilder) 
       }),
       coda.makeParameter({
         type: coda.ParameterType.Number,
-        name: "secondaryFinancing",
-        description: "Amount of secondary financing",
-        optional: true,
-      }),
-      coda.makeParameter({
-        type: coda.ParameterType.Number,
         name: "propertyTax",
         description: "Monthly property tax",
       }),
@@ -47,6 +41,12 @@ export function registerQualificationFormulas(pack: coda.PackDefinitionBuilder) 
         type: coda.ParameterType.Number,
         name: "insurance",
         description: "Monthly insurance",
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: "secondaryFinancing",
+        description: "Amount of secondary financing",
+        optional: true,
       }),
       coda.makeParameter({
         type: coda.ParameterType.Number,
@@ -72,7 +72,7 @@ export function registerQualificationFormulas(pack: coda.PackDefinitionBuilder) 
     }),
     execute: async function ([
       loanAmount, propertyValue, monthlyIncome, monthlyDebts, 
-      secondaryFinancing = 0, propertyTax, insurance, hoa = 0
+      propertyTax, insurance, secondaryFinancing = 0, hoa = 0
     ]) {
       const ltv = (loanAmount / propertyValue) * 100;
       const cltv = ((loanAmount + secondaryFinancing) / propertyValue) * 100;

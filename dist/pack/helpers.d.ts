@@ -5,7 +5,7 @@ export declare class CurrencyFormatter extends NumberFormatterStrategy {
     format(value: number, decimals?: number): string;
 }
 export declare class PercentageFormatter extends NumberFormatterStrategy {
-    format(value: number): string;
+    format(value: number, decimals?: number): string;
 }
 export declare class StandardNumberFormatter extends NumberFormatterStrategy {
     format(value: number, decimals?: number): string;

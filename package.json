@@ -2,12 +2,13 @@
   "name": "coda-mlo-i",
   "version": "1.0.0",
   "description": "A Coda Pack for mortgage loan originators with simulation and calculation features",
-  "author": "Rami Isaac <https://github.com/ramiisaac>",
-  "license": "ISC",
+  "author": "Rami Isaac <raisaac@icloud.com>",
+  "license": "MIT",
   "main": "dist/pack/pack.js",
   "type": "commonjs",
   "scripts": {
-    "test": "mocha -r ts-node/register src/tests/**/*.ts",
+    "test": "mocha",
+    "validate": "coda validate src/pack/pack.ts",
     "build:lib": "tsc -b src/lib/tsconfig.json --verbose",
     "build:pack": "tsc -b src/pack/tsconfig.json --verbose",
     "build": "npm run build:lib && npm run build:pack",
@@ -21,10 +22,11 @@
     "release": "npm run build && coda release",
     "lint": "eslint 'src/**/*.{ts,tsx}'",
     "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json}'",
+    "typecheck": "tsc -b src/lib/tsconfig.json src/pack/tsconfig.json --force",
     "prepare": "husky"
   },
   "dependencies": {
-    "@codahq/packs-sdk": "^1.8.6",
+    "@codahq/packs-sdk": "^1.13.2",
     "tsconfig-paths": "^4.2.0"
   },
   "devDependencies": {
@@ -61,9 +63,10 @@
     "sinon": "^17.0.0",
     "ts-jest": "^29.2.5",
     "ts-node": "^10.9.2",
+    "tsx": "^4.19.4",
     "typedoc": "^0.28.11",
     "typedoc-plugin-markdown": "^4.8.1",
-    "typescript": "^5.0.0"
+    "typescript": "^5.9.3"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json}": [
@@ -76,5 +79,24 @@
       "prettier --write"
     ]
   },
-  "packageManager": "pnpm@9.12.3"
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@9.12.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ramiisaac/coda_mlo-i"
+  },
+  "homepage": "https://github.com/ramiisaac/coda_mlo-i#readme",
+  "bugs": {
+    "url": "https://github.com/ramiisaac/coda_mlo-i/issues"
+  },
+  "keywords": [
+    "coda",
+    "mortgage",
+    "mlo",
+    "loan-origination",
+    "real-estate",
+    "finance"
+  ]
 }

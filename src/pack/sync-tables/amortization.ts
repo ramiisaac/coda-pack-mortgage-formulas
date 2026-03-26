@@ -47,7 +47,7 @@ export function registerAmortizationSyncTable(pack: coda.PackDefinitionBuilder) 
           description: 'Mortgage program type',
         }),
       ],
-      execute: async function ([loanAmount, interestRate, mortgageProgram], context) {
+      execute: async function ([loanAmount, interestRate, mortgageProgram], _context) {
         try {
           const mortgage = createMortgage({
             loanAmount,

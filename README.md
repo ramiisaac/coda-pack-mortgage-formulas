@@ -1,164 +1,126 @@
-<!-- Coda Pack for Mortgage Loan Originators -->
+# MLO I
 
-# Coda MLO Pack
+A Coda Pack for mortgage loan originators with simulation and calculation features
 
-Advanced mortgage + real estate analysis Pack for loan originators and investors.
+## Status
 
-## Key Capabilities (Implemented)
+This repository should be treated as an implementation under active maintenance.
 
-- Mortgage program engine (fixed, ARM, interest-only variants)
-- Amortization timelines & payment scenario comparisons
-- Refinance analysis (rate/term, cash-out, break-even, benefit scoring)
-- Risk & qualification scoring (DTI, LTV, reserves, credit)
-- HELOC + ARM scenario modeling
-- Property value projections with volatility
-- Closing cost + fee decomposition
-- Advanced payment strategy evaluation (biweekly, extra, lump sum)
+Validate the current formulas, outputs, and integrations before relying on the pack for operational or production-facing workflows.
+
+## Requirements
+
+- A Coda account with permission to install and use packs
+- Any credentials required by the specific formulas or integrations you use
+- Review of formula behavior before using outputs in production or customer-facing workflows
+
+## What this pack does
+
+This pack is intended to support tasks such as:
+
+- domain-specific calculations and transformations
+- structured workflows inside Coda
+- automation or integration tasks related to the pack's data sources
+- analysis and operational support relevant to the pack's scope
+
+## What this pack does not do
+
+This pack does not:
+
+- replace a full production system for the broader domain
+- provide legal, tax, compliance, or policy advice
+- guarantee correctness for every external rule set or edge case
+- eliminate the need to independently validate important outputs
+- guarantee production readiness without testing the current code and formulas
 
 ## Architecture
 
-Layered to keep Pack code thin:
+The repository should keep pack-facing code and supporting domain logic separated when the pack is large enough to justify it.
 
-````markdown
-lib (pure domain logic)
-├─ common (types, utils)
-├─ mortgages (config + amortization)
-├─ properties
-├─ investors
-├─ deals
-└─ analysis (refinance / risk / fee / projection helpers)
-pack (Coda integration)
-├─ pack.ts (formulas & formats)
-├─ helpers.ts (format strategies)
-├─ schemas.ts
-└─ README.MD
+### Library layer
 
-````
+The library layer contains shared domain logic, utilities, calculations, or adapters.
 
-## Recent Refactor
+### Pack layer
 
-analysisHelpers moved from src/pack → src/lib/analysis for a clean separation of business logic.
+The pack layer contains the Coda-facing implementation, including pack registration, schemas, formulas, sync tables, actions, and helper code used by the pack surface.
 
-## Planned Enhancements
+## Typical use cases
 
-- Additional domain modules: assets, liabilities, taxes, cashFlows
-- Sync tables (Properties, Deals, Investors) once external data ingestion defined
-- Modularize pack.ts into multiple domain registration files
-- Add comprehensive unit tests around analysis edge cases
+Examples of intended use include:
+
+- internal operational workflows in Coda
+- domain-specific calculations or analysis
+- document automation and data enrichment
+- structured use of external APIs or datasets inside Coda
+
+## Limitations
+
+- Outputs depend on the correctness and completeness of the inputs
+- External APIs, schemas, or source systems may change over time
+- Some scenarios may require assumptions that are not enforced by the pack
+- Results should be reviewed before they are used in high-stakes workflows
 
 ## Development
 
-Install deps:
+Install dependencies:
 
 ```bash
 pnpm install
 ```
 
-Build:
+Build the project:
 
 ```bash
-pnpm build
+pnpm run build
 ```
 
-Watch:
+Run tests:
 
 ```bash
-pnpm run watch
+pnpm run test
 ```
 
-Upload (after configuring secure API key handling outside repo):
+Run linting:
+
+```bash
+pnpm run lint
+```
+
+Run type checking:
+
+```bash
+pnpm run typecheck
+```
+
+Format files:
+
+```bash
+pnpm run format
+```
+
+Upload the pack:
 
 ```bash
 pnpm run upload
 ```
 
-## Import Paths
+## Development notes
 
-Configured via tsconfig path aliases:
+- Entry point: `src/pack/pack.ts`
+- Build: `pnpm run build`
+- Lint: `pnpm run lint`
+- Typecheck: `pnpm run typecheck`
+- Test: `pnpm run test` (mocha)
+- Upload: `pnpm run upload`
 
-- `@lib/*` → `src/lib/*`
-- `@pack/*` → `src/pack/*`
+## Repository
 
-## Contribution Guidelines
+- Source: https://github.com/ramiisaac/coda_mlo-i
+- Issue tracking: https://github.com/ramiisaac/coda_mlo-i/issues
 
-- Place all new calculation logic in lib
-- Keep pack formula executors declarative
-- Explicit schemas (no opaque any / unstructured objects)
-- Add tests for non-trivial financial math
+## Author
 
-## Security Note
+Rami Isaac <https://github.com/ramiisaac>
 
-Remove API keys from committed .coda.json files before public distribution.
-
-## License
-
-ISC
-
-### Phase 4: Actions
-
-1. **Property Actions**
-   - Import property details
-   - Generate property report
-   - Compare multiple properties
-
-2. **Deal Actions**
-   - Generate deal analysis
-   - Create investor presentation
-   - Export amortization schedule
-
-## Usage Examples
-
-```plaintext
-mlo
-├─ .DS_Store
-├─ .eslintrc
-├─ .jest.config.js
-├─ .vscode
-│  └─ settings.json
-├─ README.md
-├─ package-lock.json
-├─ package.json
-├─ src
-│  ├─ lib
-│  │  ├─ README.md
-│  │  ├─ common
-│  │  │  ├─ index.ts
-│  │  │  ├─ types.ts
-│  │  │  └─ utils.ts
-│  │  ├─ deals
-│  │  │  ├─ createDeal.ts
-│  │  │  ├─ index.ts
-│  │  │  └─ types.ts
-│  │  ├─ index.ts
-│  │  ├─ investors
-│  │  │  ├─ createInvestor.ts
-│  │  │  ├─ index.ts
-│  │  │  └─ types.ts
-│  │  ├─ mortgages
-│  │  │  ├─ calculations
-│  │  │  │  ├─ amortizeLifePayments.ts
-│  │  │  │  ├─ amortizePeriodicPayments.ts
-│  │  │  │  ├─ calculatePeriodicPayment.ts
-│  │  │  │  ├─ index.ts
-│  │  │  │  └─ mortgagePayment.ts
-│  │  │  ├─ config
-│  │  │  │  ├─ index.ts
-│  │  │  │  └─ mortgageProgramConfig.ts
-│  │  │  ├─ createMortgage.ts
-│  │  │  ├─ index.ts
-│  │  │  └─ types.ts
-│  │  ├─ properties
-│  │  │  ├─ createProperty.ts
-│  │  │  ├─ index.ts
-│  │  │  └─ types.ts
-│  │  └─ tsconfig.lib.json
-│  └─ pack
-│     ├─ helpers.ts
-│     ├─ pack.ts
-│     ├─ schemas.ts
-│     ├─ tsconfig.pack.json
-│     └─ types.ts
-├─ tests
-└─ tsconfig.json
-
-```
+Last Edited: 2026-03-26

@@ -41,7 +41,7 @@ export function registerDealsSyncTable(pack: coda.PackDefinitionBuilder) {
           description: 'JSON array of deal input objects',
         }),
       ],
-      execute: async function ([dealDataJson], context) {
+      execute: async function ([dealDataJson], _context) {
         try {
           const dealInputs = JSON.parse(dealDataJson);
           
@@ -80,9 +80,9 @@ export function registerDealsSyncTable(pack: coda.PackDefinitionBuilder) {
           });
 
           return { result: deals };
-        } catch (e) {
+        } catch (e: unknown) {
           if (e instanceof coda.UserVisibleError) throw e;
-          throw new coda.UserVisibleError(`Failed to parse deal data: ${e.message}`);
+          throw new coda.UserVisibleError(`Failed to parse deal data: ${e instanceof Error ? e.message : String(e)}`);
         }
       },
     },

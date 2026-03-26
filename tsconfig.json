@@ -5,7 +5,7 @@
     "target": "ES6",
     "module": "CommonJS",
     "strict": true,
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "baseUrl": "./",
     "paths": {
       "@lib/*": ["src/lib/*"],

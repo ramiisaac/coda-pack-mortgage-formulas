@@ -10,31 +10,33 @@ class NumberFormatterStrategy {
 exports.NumberFormatterStrategy = NumberFormatterStrategy;
 class CurrencyFormatter extends NumberFormatterStrategy {
     format(value, decimals = 2) {
-        return new Intl.NumberFormat('en-US', {
+        if (Number.isNaN(value))
+            return '';
+        return value.toLocaleString(undefined, {
             style: 'currency',
             currency: 'USD',
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals,
-        }).format(value);
+        });
     }
 }
 exports.CurrencyFormatter = CurrencyFormatter;
 class PercentageFormatter extends NumberFormatterStrategy {
-    format(value) {
-        return new Intl.NumberFormat('en-US', {
-            style: 'percent',
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-        }).format(value);
+    format(value, decimals = 2) {
+        if (Number.isNaN(value))
+            return '';
+        return `${(value * 100).toFixed(decimals)}%`;
     }
 }
 exports.PercentageFormatter = PercentageFormatter;
 class StandardNumberFormatter extends NumberFormatterStrategy {
     format(value, decimals = 2) {
-        return new Intl.NumberFormat('en-US', {
+        if (Number.isNaN(value))
+            return '';
+        return Number(value).toLocaleString(undefined, {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals,
-        }).format(value);
+        });
     }
 }
 exports.StandardNumberFormatter = StandardNumberFormatter;

@@ -92,7 +92,7 @@ export function registerCreationFormulas(pack: coda.PackDefinitionBuilder) {
         investor = JSON.parse(investorJson);
         purchaseProperty = JSON.parse(purchasePropertyJson);
         collateralProperty = JSON.parse(collateralPropertyJson);
-      } catch (e) { throw new coda.UserVisibleError('Invalid JSON input for investor or property'); }
+      } catch { throw new coda.UserVisibleError('Invalid JSON input for investor or property'); }
       return createDeal({
         investor, purchaseProperty, collateralProperty,
         loanToValue: ltv,
