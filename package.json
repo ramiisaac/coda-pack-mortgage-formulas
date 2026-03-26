@@ -23,7 +23,11 @@
     "lint": "eslint 'src/**/*.{ts,tsx}'",
     "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json}'",
     "typecheck": "tsc -b src/lib/tsconfig.json src/pack/tsconfig.json --force",
-    "prepare": "husky"
+    "prepare": "husky",
+    "coda:build": "coda build src/pack/pack.ts",
+    "coda:upload": "coda upload src/pack/pack.ts",
+    "coda:release": "coda release src/pack/pack.ts",
+    "coda:validate": "coda validate src/pack/pack.ts"
   },
   "dependencies": {
     "@codahq/packs-sdk": "^1.13.2",
