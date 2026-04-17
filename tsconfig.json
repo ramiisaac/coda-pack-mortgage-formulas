@@ -1,6 +1,7 @@
 {
   "compileOnSave": true,
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "composite": true,
     "target": "ES6",
     "module": "CommonJS",

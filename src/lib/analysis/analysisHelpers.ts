@@ -8,12 +8,12 @@ import {
 export interface CreditAnalysis { scoreAdjustment: number; category: string; recommendations: string[]; }
 
 export function analyzeCreditProfile(creditScore: number): CreditAnalysis {
-  let scoreAdjustment = 0;
-  if (creditScore >= 760) scoreAdjustment = 15;
-  else if (creditScore >= 720) scoreAdjustment = 10;
-  else if (creditScore >= 680) scoreAdjustment = 5;
-  else if (creditScore >= 640) scoreAdjustment = -5;
-  else scoreAdjustment = -15;
+  const scoreAdjustment =
+    creditScore >= 760 ? 15 :
+    creditScore >= 720 ? 10 :
+    creditScore >= 680 ? 5 :
+    creditScore >= 640 ? -5 :
+    -15;
   
   const category = creditScore >= 720 ? "Prime" : creditScore >= 660 ? "Near Prime" : "Sub Prime";
   return { scoreAdjustment, category, recommendations: [] };

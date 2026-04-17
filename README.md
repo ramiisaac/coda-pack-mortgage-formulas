@@ -107,17 +107,25 @@ pnpm run upload
 
 ## Development notes
 
-- Entry point: `src/pack/pack.ts`
+- Entry point: `src/pack/pack.ts` (root `pack.ts` is a shim that re-exports from `src/pack/pack.ts`).
 - Build: `pnpm run build`
 - Lint: `pnpm run lint`
 - Typecheck: `pnpm run typecheck`
 - Test: `pnpm run test` (mocha)
 - Upload: `pnpm run upload`
+- API docs: `pnpm run generate:docs` regenerates Markdown API docs into `docs/` using TypeDoc (`typedoc.json`, `tsconfig.typedoc.json`).
+- Pre-commit hook: managed by Husky (`.husky/pre-commit`); `pnpm install` sets it up via the `prepare` script.
+
+This pack has deeper layering than other packs in the portfolio: a pure domain layer under `src/lib/` that does not depend on the Coda SDK, and a thin pack layer under `src/pack/` that wires the domain into formulas, sync tables, and schemas. See `ARCHITECTURE.md` for the rationale, module boundaries, and extension guidelines.
 
 ## Repository
 
 - Source: https://github.com/ramiisaac/coda_mlo-i
 - Issue tracking: https://github.com/ramiisaac/coda_mlo-i/issues
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 Rami Isaac.
 
 ## Author
 

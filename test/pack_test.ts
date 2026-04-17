@@ -1,5 +1,9 @@
 import { expect } from "chai";
 import { pack } from "../pack";
+import {
+  executeFormulaFromPackDef,
+  executeSyncFormulaFromPackDef,
+} from "@codahq/packs-sdk/dist/development";
 
 describe("coda_mlo-i Pack", () => {
   describe("Pack export validation", () => {
@@ -78,6 +82,58 @@ describe("coda_mlo-i Pack", () => {
       for (const table of pack.syncTables!) {
         expect(table.identityName).to.be.a("string").and.not.be.empty;
         expect(table.schema).to.exist;
+      }
+    });
+  });
+
+  describe("Formula behavior", () => {
+    it("CreateInvestor surfaces validation errors as user-visible errors", async () => {
+      try {
+        await executeFormulaFromPackDef(pack, "CreateInvestor", [
+          "Investor A",
+          -1000,
+          120000,
+          0.25,
+          2000,
+          1000,
+        ]);
+        expect.fail("Expected an error to be thrown");
+      } catch (error) {
+        expect((error as Error).message).to.include("cash");
+      }
+    });
+
+    it("CreateDeal rejects malformed JSON input", async () => {
+      try {
+        await executeFormulaFromPackDef(pack, "CreateDeal", [
+          "{bad-json",
+          "{}",
+          "{}",
+          0.8,
+          0.07,
+          "DSCR",
+          0.1,
+          5000,
+          "Investment",
+        ]);
+        expect.fail("Expected an error to be thrown");
+      } catch (error) {
+        expect((error as Error).message).to.include(
+          "Invalid JSON input for investor or property",
+        );
+      }
+    });
+  });
+
+  describe("Sync table behavior", () => {
+    it("SyncDeals rejects non-array JSON input", async () => {
+      try {
+        await executeSyncFormulaFromPackDef(pack, "Deals", ["{}"]);
+        expect.fail("Expected an error to be thrown");
+      } catch (error) {
+        expect((error as Error).message).to.include(
+          "Deal data must be a JSON array",
+        );
       }
     });
   });
