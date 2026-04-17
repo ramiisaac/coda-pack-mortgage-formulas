@@ -5,7 +5,7 @@ import {
   executeSyncFormulaFromPackDef,
 } from "@codahq/packs-sdk/dist/development";
 
-describe("coda_mlo-i Pack", () => {
+describe("coda_mortgage-calculator Pack", () => {
   describe("Pack export validation", () => {
     it("should export a valid pack object", () => {
       expect(pack).to.exist;

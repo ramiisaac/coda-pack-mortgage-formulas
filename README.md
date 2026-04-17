@@ -120,8 +120,8 @@ This pack has deeper layering than other packs in the portfolio: a pure domain l
 
 ## Repository
 
-- Source: https://github.com/ramiisaac/coda_mlo-i
-- Issue tracking: https://github.com/ramiisaac/coda_mlo-i/issues
+- Source: https://github.com/ramiisaac/coda_mortgage-calculator
+- Issue tracking: https://github.com/ramiisaac/coda_mortgage-calculator/issues
 
 ## License
 
