@@ -17,7 +17,7 @@
     "coda:build": "coda build src/pack/pack.ts",
     "coda:validate": "coda validate src/pack/pack.ts",
     "coda:upload": "coda upload src/pack/pack.ts",
-    "coda:release": "coda release src/pack/pack.ts",
+    "coda:release": "coda release src/pack/pack.ts 4 -n \"Portfolio polish and release\"",
     "build:lib": "tsc -b src/lib/tsconfig.json --verbose",
     "build:pack": "tsc -b src/pack/tsconfig.json --verbose",
     "clean": "rm -rf dist",
