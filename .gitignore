@@ -52,6 +52,9 @@ Icon
 *.sublime-workspace
 *~
 
+# AI assistant local guidance
+.github/copilot-instructions.md
+
 # Logs and temp
 *.log
 .cache/
@@ -84,3 +87,5 @@ yarn.lock
 
 # Misc local artifacts
 repo-descriptions-status.json
+Icon?
+AGENTS.md
