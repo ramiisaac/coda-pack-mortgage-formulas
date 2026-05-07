@@ -1,118 +1,180 @@
 import * as coda from '@codahq/packs-sdk';
 
+interface ValueProjectionEntry {
+  year: number;
+  value: number;
+  appreciationRate: number;
+  volatilityImpact: number;
+}
+
+interface EscrowProjectionEntry {
+  year: number;
+  projectedTax: number;
+  projectedInsurance: number;
+  projectedMonthlyEscrow: number;
+}
+
 export function registerPropertyFormulas(pack: coda.PackDefinitionBuilder) {
   // Property Value Projections
   pack.addFormula({
-    name: "PropertyValueProjections",
-    description: "Project property value changes under different scenarios",
+    name: 'PropertyValueProjections',
+    description: 'Project property value changes under different scenarios',
     parameters: [
-      coda.makeParameter({ type: coda.ParameterType.Number, name: "currentValue", description: "Current property value" }),
-      coda.makeParameter({ type: coda.ParameterType.Number, name: "annualAppreciation", description: "Expected annual appreciation rate (as decimal)" }),
-      coda.makeParameter({ type: coda.ParameterType.Number, name: "yearsToProject", description: "Number of years to project" }),
-      coda.makeParameter({ type: coda.ParameterType.Number, name: "marketVolatility", description: "Market volatility factor (0-1)", optional: true }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: 'currentValue',
+        description: 'Current property value',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: 'annualAppreciation',
+        description: 'Expected annual appreciation rate (as decimal)',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: 'yearsToProject',
+        description: 'Number of years to project',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: 'marketVolatility',
+        description: 'Market volatility factor (0-1)',
+        optional: true,
+      }),
     ],
     resultType: coda.ValueType.Object,
     schema: coda.makeObjectSchema({
       properties: {
-        baseProjection: { 
-          type: coda.ValueType.Array, 
-          items: coda.makeObjectSchema({ 
+        baseProjection: {
+          type: coda.ValueType.Array,
+          items: coda.makeObjectSchema({
             properties: {
               year: { type: coda.ValueType.Number },
               value: { type: coda.ValueType.Number },
               appreciationRate: { type: coda.ValueType.Number },
               volatilityImpact: { type: coda.ValueType.Number },
-            }
-          })
+            },
+          }),
         },
-        conservativeProjection: { 
-          type: coda.ValueType.Array, 
-          items: coda.makeObjectSchema({ 
+        conservativeProjection: {
+          type: coda.ValueType.Array,
+          items: coda.makeObjectSchema({
             properties: {
               year: { type: coda.ValueType.Number },
               value: { type: coda.ValueType.Number },
               appreciationRate: { type: coda.ValueType.Number },
               volatilityImpact: { type: coda.ValueType.Number },
-            }
-          })
+            },
+          }),
         },
-        aggressiveProjection: { 
-          type: coda.ValueType.Array, 
-          items: coda.makeObjectSchema({ 
+        aggressiveProjection: {
+          type: coda.ValueType.Array,
+          items: coda.makeObjectSchema({
             properties: {
               year: { type: coda.ValueType.Number },
               value: { type: coda.ValueType.Number },
               appreciationRate: { type: coda.ValueType.Number },
               volatilityImpact: { type: coda.ValueType.Number },
-            }
-          })
+            },
+          }),
         },
         totalAppreciation: { type: coda.ValueType.Number },
         averageAnnualGrowth: { type: coda.ValueType.Number },
-      }
+      },
     }),
-    execute: async function ([currentValue, annualAppreciation, yearsToProject, marketVolatility = 0.2]) {
-      const baseProjection: any[] = [];
-      const conservativeProjection: any[] = [];
-      const aggressiveProjection: any[] = [];
-      
+    execute: async function ([
+      currentValue,
+      annualAppreciation,
+      yearsToProject,
+      marketVolatility = 0.2,
+    ]) {
+      const baseProjection: ValueProjectionEntry[] = [];
+      const conservativeProjection: ValueProjectionEntry[] = [];
+      const aggressiveProjection: ValueProjectionEntry[] = [];
+
       let baseValue = currentValue;
       let conservativeValue = currentValue;
       let aggressiveValue = currentValue;
 
       for (let year = 1; year <= yearsToProject; year++) {
-        baseValue *= (1 + annualAppreciation);
-        conservativeValue *= (1 + annualAppreciation * 0.75);
-        aggressiveValue *= (1 + annualAppreciation * 1.25);
-        
+        baseValue *= 1 + annualAppreciation;
+        conservativeValue *= 1 + annualAppreciation * 0.75;
+        aggressiveValue *= 1 + annualAppreciation * 1.25;
+
         const volatilityAdjustment = (Math.random() - 0.5) * marketVolatility;
-        
-        baseProjection.push({ 
-          year, 
-          value: baseValue * (1 + volatilityAdjustment), 
-          appreciationRate: annualAppreciation, 
-          volatilityImpact: volatilityAdjustment 
+
+        baseProjection.push({
+          year,
+          value: baseValue * (1 + volatilityAdjustment),
+          appreciationRate: annualAppreciation,
+          volatilityImpact: volatilityAdjustment,
         });
-        
-        conservativeProjection.push({ 
-          year, 
-          value: conservativeValue * (1 + volatilityAdjustment * 0.75), 
-          appreciationRate: annualAppreciation * 0.75, 
-          volatilityImpact: volatilityAdjustment * 0.75 
+
+        conservativeProjection.push({
+          year,
+          value: conservativeValue * (1 + volatilityAdjustment * 0.75),
+          appreciationRate: annualAppreciation * 0.75,
+          volatilityImpact: volatilityAdjustment * 0.75,
         });
-        
-        aggressiveProjection.push({ 
-          year, 
-          value: aggressiveValue * (1 + volatilityAdjustment * 1.25), 
-          appreciationRate: annualAppreciation * 1.25, 
-          volatilityImpact: volatilityAdjustment * 1.25 
+
+        aggressiveProjection.push({
+          year,
+          value: aggressiveValue * (1 + volatilityAdjustment * 1.25),
+          appreciationRate: annualAppreciation * 1.25,
+          volatilityImpact: volatilityAdjustment * 1.25,
         });
       }
 
       const totalAppreciation = (baseValue - currentValue) / currentValue;
-      const averageAnnualGrowth = Math.pow(1 + totalAppreciation, 1 / yearsToProject) - 1;
+      const averageAnnualGrowth =
+        Math.pow(1 + totalAppreciation, 1 / yearsToProject) - 1;
 
-      return { 
-        baseProjection, 
-        conservativeProjection, 
-        aggressiveProjection, 
-        totalAppreciation, 
-        averageAnnualGrowth 
+      return {
+        baseProjection,
+        conservativeProjection,
+        aggressiveProjection,
+        totalAppreciation,
+        averageAnnualGrowth,
       };
-    }
+    },
   });
 
   // Insurance and Tax Calculations
   pack.addFormula({
-    name: "CalculateInsuranceAndTaxes",
-    description: "Calculate insurance and tax estimates",
+    name: 'CalculateInsuranceAndTaxes',
+    description: 'Calculate insurance and tax estimates',
     parameters: [
-      coda.makeParameter({ type: coda.ParameterType.Number, name: "propertyValue", description: "Property value" }),
-      coda.makeParameter({ type: coda.ParameterType.Number, name: "taxRate", description: "Annual property tax rate (as decimal or amount)" }),
-      coda.makeParameter({ type: coda.ParameterType.Boolean, name: "isRateAmount", description: "Is tax rate an amount rather than percentage" }),
-      coda.makeParameter({ type: coda.ParameterType.Number, name: "insuranceRate", description: "Annual insurance rate (as decimal or amount)" }),
-      coda.makeParameter({ type: coda.ParameterType.Boolean, name: "isInsuranceAmount", description: "Is insurance rate an amount rather than percentage" }),
-      coda.makeParameter({ type: coda.ParameterType.Boolean, name: "floodZone", description: "Is property in flood zone", optional: true }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: 'propertyValue',
+        description: 'Property value',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: 'taxRate',
+        description: 'Annual property tax rate (as decimal or amount)',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Boolean,
+        name: 'isRateAmount',
+        description: 'Is tax rate an amount rather than percentage',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Number,
+        name: 'insuranceRate',
+        description: 'Annual insurance rate (as decimal or amount)',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Boolean,
+        name: 'isInsuranceAmount',
+        description: 'Is insurance rate an amount rather than percentage',
+      }),
+      coda.makeParameter({
+        type: coda.ParameterType.Boolean,
+        name: 'floodZone',
+        description: 'Is property in flood zone',
+        optional: true,
+      }),
     ],
     resultType: coda.ValueType.Object,
     schema: coda.makeObjectSchema({
@@ -123,52 +185,64 @@ export function registerPropertyFormulas(pack: coda.PackDefinitionBuilder) {
         monthlyInsurance: { type: coda.ValueType.Number },
         floodInsurance: { type: coda.ValueType.Number },
         monthlyEscrow: { type: coda.ValueType.Number },
-        projectedIncreases: { 
-          type: coda.ValueType.Array, 
-          items: coda.makeObjectSchema({ 
+        projectedIncreases: {
+          type: coda.ValueType.Array,
+          items: coda.makeObjectSchema({
             properties: {
               year: { type: coda.ValueType.Number },
               projectedTax: { type: coda.ValueType.Number },
               projectedInsurance: { type: coda.ValueType.Number },
               projectedMonthlyEscrow: { type: coda.ValueType.Number },
-            }
-          })
-        }
-      }
+            },
+          }),
+        },
+      },
     }),
-    execute: async function ([propertyValue, taxRate, isRateAmount, insuranceRate, isInsuranceAmount, floodZone = false]) {
+    execute: async function ([
+      propertyValue,
+      taxRate,
+      isRateAmount,
+      insuranceRate,
+      isInsuranceAmount,
+      floodZone = false,
+    ]) {
       const annualTax = isRateAmount ? taxRate : propertyValue * taxRate;
-      const annualInsurance = isInsuranceAmount ? insuranceRate : propertyValue * insuranceRate;
+      const annualInsurance = isInsuranceAmount
+        ? insuranceRate
+        : propertyValue * insuranceRate;
       const monthlyTax = annualTax / 12;
       const monthlyInsurance = annualInsurance / 12;
-      const floodInsurance = floodZone ? Math.min(propertyValue * 0.001, 1000) : 0;
+      const floodInsurance = floodZone
+        ? Math.min(propertyValue * 0.001, 1000)
+        : 0;
       const monthlyEscrow = monthlyTax + monthlyInsurance + floodInsurance / 12;
 
-      const projectedIncreases: any[] = [];
+      const projectedIncreases: EscrowProjectionEntry[] = [];
       let currentTax = annualTax;
       let currentInsurance = annualInsurance;
 
       for (let year = 1; year <= 5; year++) {
         currentTax *= 1.02; // 2% annual tax increase
         currentInsurance *= 1.03; // 3% annual insurance increase
-        
+
         projectedIncreases.push({
           year,
           projectedTax: currentTax,
           projectedInsurance: currentInsurance,
-          projectedMonthlyEscrow: (currentTax + currentInsurance + floodInsurance) / 12,
+          projectedMonthlyEscrow:
+            (currentTax + currentInsurance + floodInsurance) / 12,
         });
       }
 
-      return { 
-        annualTax, 
-        monthlyTax, 
-        annualInsurance, 
-        monthlyInsurance, 
-        floodInsurance, 
-        monthlyEscrow, 
-        projectedIncreases 
+      return {
+        annualTax,
+        monthlyTax,
+        annualInsurance,
+        monthlyInsurance,
+        floodInsurance,
+        monthlyEscrow,
+        projectedIncreases,
       };
-    }
+    },
   });
 }
