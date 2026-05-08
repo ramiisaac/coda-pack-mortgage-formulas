@@ -1,6 +1,6 @@
 {
   "name": "coda-mortgage-calculator",
-  "version": "1.0.0",
+  "version": "4.0.0",
   "description": "A Coda Pack for mortgage loan originators with simulation and calculation features",
   "author": "Rami Isaac <raisaac@icloud.com>",
   "license": "MIT",
