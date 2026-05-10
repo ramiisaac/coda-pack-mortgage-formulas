@@ -1,5 +1,5 @@
 {
-  "name": "coda-mortgage-calculator",
+  "name": "coda-mortgage-formulas",
   "version": "4.0.0",
   "description": "A Coda Pack for mortgage loan originators with simulation and calculation features",
   "author": "Rami Isaac <raisaac@icloud.com>",
@@ -89,11 +89,11 @@
   "packageManager": "pnpm@9.12.3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramiisaac/coda_mortgage-calculator"
+    "url": "https://github.com/ramiisaac/coda_mortgage-formulas.git"
   },
-  "homepage": "https://github.com/ramiisaac/coda_mortgage-calculator#readme",
+  "homepage": "https://github.com/ramiisaac/coda_mortgage-formulas#readme",
   "bugs": {
-    "url": "https://github.com/ramiisaac/coda_mortgage-calculator/issues"
+    "url": "https://github.com/ramiisaac/coda_mortgage-formulas/issues"
   },
   "keywords": [
     "coda",

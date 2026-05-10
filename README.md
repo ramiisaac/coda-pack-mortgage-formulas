@@ -129,8 +129,8 @@ This pack registers five column formats backed by the formatting formulas. Apply
 
 ## Repository
 
-* Source: https://github.com/ramiisaac/coda_mortgage-calculator
-* Issue tracking: https://github.com/ramiisaac/coda_mortgage-calculator/issues
+* Source: https://github.com/ramiisaac/coda_mortgage-formulas
+* Issue tracking: https://github.com/ramiisaac/coda_mortgage-formulas/issues
 
 ## License
 
