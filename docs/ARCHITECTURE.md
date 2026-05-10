@@ -1,11 +1,11 @@
 # Architecture Overview
 
-This project implements a domain‑first mortgage / real estate investment model surfaced through a Coda Pack.
+This project implements a domain-first mortgage / real estate investment model surfaced through a Coda Pack.
 
 ## Layering
 
 1. `src/lib` (Pure Domain Logic)
-   - Deterministic, side‑effect free financial calculations and factory functions.
+   - Deterministic, side-effect free financial calculations and factory functions.
    - Subdomains: mortgages, properties, investors, deals, analysis, common, config, core utilities.
 2. `src/pack` (Adapter Layer)
    - Minimal glue translating domain capabilities into Coda Formulas & Schemas.
@@ -28,10 +28,10 @@ Each factory performs validation (throws `ValidationError`) and derives monthly 
 
 Mortgage payment logic lives under `mortgages/calculations` employing a staged approach:
 
-1. `calculatePeriodicPayment` – Core amortization math for a fixed rate segment.
-2. `amortizePeriodicPayments` – Period level interest/principal breakdown.
-3. `amortizeLifePayments` – Full life schedule (placeholder for future adjustable rate branching).
-4. `mortgagePayment` – Aggregates outputs and exposes a simplified surface consumed by `createMortgage`.
+1. `calculatePeriodicPayment` - Core amortization math for a fixed rate segment.
+2. `amortizePeriodicPayments` - Period level interest/principal breakdown.
+3. `amortizeLifePayments` - Full life schedule (placeholder for future adjustable rate branching).
+4. `mortgagePayment` - Aggregates outputs and exposes a simplified surface consumed by `createMortgage`.
 
 ## Config & Constants
 
@@ -43,7 +43,7 @@ Centralized under `src/lib/config`:
 
 ## Validation Approach
 
-Lightweight runtime validation uses small helpers in `core/validators.ts` throwing a typed `ValidationError`. This minimizes noise while ensuring early failure with user‑visible messaging in the Pack layer (wrapped to throw `UserVisibleError`).
+Lightweight runtime validation uses small helpers in `core/validators.ts` throwing a typed `ValidationError`. This minimizes noise while ensuring early failure with user-visible messaging in the Pack layer (wrapped to throw `UserVisibleError`).
 
 ## Formatting Strategy
 
@@ -52,7 +52,7 @@ Number formatting is implemented via a Strategy context (`NumberFormatContext` w
 ## Coda Pack Structure
 
 - `pack/pack.ts` constructs the Pack builder and invokes modular registration helpers (`registerFormattingFormulas`, `registerCreationFormulas`).
-- `schemas.ts` exposes explicit schemas for Property, Investor, Mortgage, Deal (minimal principle – only surfaced fields defined).
+- `schemas.ts` exposes explicit schemas for Property, Investor, Mortgage, Deal (minimal principle - only surfaced fields defined).
 - Additional formula groups should follow the pattern: create `src/pack/formulas/<group>.ts` exporting a `register<Group>Formulas(pack)` function, then call it from `pack.ts`.
 
 ## Services Layer
@@ -82,6 +82,6 @@ TypeDoc is configured (`typedoc.json`) to generate API reference into `docs/api`
 
 - Single computation, multiple consumption (derive once in factories).
 - Clear separation of concerns (no heavy math in pack layer).
-- Explicit schemas – avoid leaking raw internal objects.
+- Explicit schemas - avoid leaking raw internal objects.
 - Configuration centralization (program & numeric constants single source of truth).
 - Minimal surface; grow organically with cohesive modules.

@@ -1,16 +1,13 @@
-<!-- src/pack/README.md -->
-# Coda Pack Underwriter SDK in @Lib
-
 # Pack Layer
 
-Bridges lib domain logic into Coda formulas, schemas, and column formats.
+Bridges domain logic from `src/lib` into Coda formulas, schemas, and column formats.
 
 ## Responsibilities
 
 - Define formulas (mortgage, refinance, risk, payment strategy)
-- Provide schemas / column formats
-- Minimal orchestration & light data shaping
-- Delegate calculations to @lib modules (see analysis migration)
+- Provide schemas and column formats
+- Minimal orchestration and light data shaping
+- Delegate calculations to `src/lib` modules
 
 ## Structure
 
@@ -21,21 +18,19 @@ Bridges lib domain logic into Coda formulas, schemas, and column formats.
 
 ## Recently Refactored
 
-- analysisHelpers moved to src/lib/analysis for separation of concerns
+- `analysisHelpers` moved from `src/pack` to `src/lib/analysis` for separation of concerns.
 
 ## Guidelines
 
-- No complex math here; import from @lib/analysis or other lib modules
-- Keep schemas explicit (avoid loose Object types)
-- Prefer small execute blocks invoking composable helpers
+- No complex math here; import from `src/lib/analysis` or other lib modules.
+- Keep schemas explicit (avoid loose Object types).
+- Prefer small `execute` blocks invoking composable helpers.
 
 ## Potential Next Steps
 
-- Split very large pack.ts by domain then aggregate
-- Add sync tables (Properties / Deals / Investors) once data sources defined
-- Introduce validation utilities (thin wrappers) if needed
-
-# Pack Layer Documentation
+- Split a very large `pack.ts` by domain then aggregate.
+- Add sync tables (Properties / Deals / Investors) once data sources are defined.
+- Introduce thin validation utilities if the need arises.
 
 ## Overview
 

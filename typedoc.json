@@ -5,7 +5,7 @@
   "tsconfig": "tsconfig.typedoc.json",
   "readme": "none",
   "plugin": ["typedoc-plugin-markdown"],
-  "out": "docs",
+  "out": "docs/api",
   "githubPages": false,
   "hideBreadcrumbs": true,
   "hidePageTitle": true,

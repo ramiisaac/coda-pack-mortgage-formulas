@@ -1,8 +1,6 @@
-<!-- src/lib/README.md -->
+# Domain Library (`src/lib`)
 
-# src/lib
-
-This directory contains the core logic for the MLO application.
+This directory contains the core domain logic for the Mortgage Formulas pack.
 
 ## Current Modules
 

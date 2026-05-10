@@ -1,12 +1,17 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-# Generate fresh docs (markdown) and stage them if changed
-echo "[pre-commit] Generating markdown docs..."
-pnpm run generate:docs >/dev/null 2>&1 || { echo "Docs generation failed"; exit 1; }
-if [ -n "$(git status --porcelain docs)" ]; then
-	git add docs
-	echo "[pre-commit] Updated docs staged."
+# Best-effort markdown doc regeneration. Failure must not block commits;
+# typedoc occasionally trips on test/* type-imports and that should not
+# prevent shipping pack changes.
+echo "[pre-commit] Generating markdown docs (best-effort)..."
+if pnpm run generate:docs >/dev/null 2>&1; then
+	if [ -n "$(git status --porcelain docs/api)" ]; then
+		git add docs/api
+		echo "[pre-commit] Updated docs/api staged."
+	fi
+else
+	echo "[pre-commit] generate:docs failed; continuing without regenerated API docs."
 fi
 
 # Run lint-staged if configured, else fallback to lint

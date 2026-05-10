@@ -116,7 +116,7 @@ This pack registers five column formats backed by the formatting formulas. Apply
 ## Development notes
 
 * Entry point: `src/pack/pack.ts` (root `pack.ts` is a shim).
-* Architecture: pure domain layer in `src/lib/` (no Coda SDK dependency) with a thin pack layer in `src/pack/` that wires the domain into formulas, sync tables, and column formats. See `ARCHITECTURE.md`.
+* Architecture: pure domain layer in `src/lib/` (no Coda SDK dependency) with a thin pack layer in `src/pack/` that wires the domain into formulas, sync tables, and column formats. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 * Build: `pnpm run build` (runs `build:lib` and `build:pack` project references).
 * Validate: `pnpm run coda:validate`
 * Lint: `pnpm run lint`

@@ -21,7 +21,7 @@
     "build:lib": "tsc -b src/lib/tsconfig.json --verbose",
     "build:pack": "tsc -b src/pack/tsconfig.json --verbose",
     "clean": "rm -rf dist",
-    "generate:docs": "rm -rf docs && typedoc --tsconfig tsconfig.typedoc.json --entryPointStrategy expand --plugin typedoc-plugin-markdown --out docs src/lib src/pack",
+    "generate:docs": "rm -rf docs/api && typedoc --tsconfig tsconfig.typedoc.json --entryPointStrategy expand --plugin typedoc-plugin-markdown --out docs/api src/lib src/pack",
     "postbuild": "pnpm run generate:docs",
     "prepare": "husky",
     "release": "npm run build && coda release",
