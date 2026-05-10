@@ -1,5 +1,5 @@
 {
-  "name": "coda-mortgage-formulas",
+  "name": "coda-pack-mortgage-formulas",
   "version": "4.0.0",
   "description": "Mortgage Formulas pack for Coda - layered domain library with formatting, qualification, payment, amortization, refinance, and projection formulas for mortgage and real estate workflows",
   "author": "Rami Isaac <raisaac@icloud.com>",
@@ -89,11 +89,11 @@
   "packageManager": "pnpm@9.12.3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramiisaac/coda_mortgage-formulas.git"
+    "url": "https://github.com/ramiisaac/coda-pack-mortgage-formulas.git"
   },
-  "homepage": "https://github.com/ramiisaac/coda_mortgage-formulas#readme",
+  "homepage": "https://github.com/ramiisaac/coda-pack-mortgage-formulas#readme",
   "bugs": {
-    "url": "https://github.com/ramiisaac/coda_mortgage-formulas/issues"
+    "url": "https://github.com/ramiisaac/coda-pack-mortgage-formulas/issues"
   },
   "keywords": [
     "coda",
