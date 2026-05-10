@@ -1,6 +1,6 @@
-# Mortgage Calculator
+# Mortgage Formulas
 
-Mortgage Calculator is a Coda Pack for mortgage loan originators and real estate investors. It bundles a layered domain library (mortgages, deals, properties, investors, analysis) with a wide pack surface: formatting helpers, creation factories, qualification and risk analysis, payment and amortization tooling, refinance comparisons, property projections, and sync tables for amortization schedules and investor deals.
+Mortgage Formulas is a Coda Pack for mortgage loan originators and real estate investors. It bundles a layered domain library (mortgages, deals, properties, investors, analysis) with a wide pack surface: formatting helpers, creation factories, qualification and risk analysis, payment and amortization tooling, refinance comparisons, property projections, and sync tables for amortization schedules and investor deals.
 
 ## Overview
 

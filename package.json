@@ -1,7 +1,7 @@
 {
   "name": "coda-mortgage-formulas",
   "version": "4.0.0",
-  "description": "A Coda Pack for mortgage loan originators with simulation and calculation features",
+  "description": "Mortgage Formulas pack for Coda - layered domain library with formatting, qualification, payment, amortization, refinance, and projection formulas for mortgage and real estate workflows",
   "author": "Rami Isaac <raisaac@icloud.com>",
   "license": "MIT",
   "main": "pack.ts",
