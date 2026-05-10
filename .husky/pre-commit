@@ -1,18 +1,12 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-# Best-effort markdown doc regeneration. Failure must not block commits;
-# typedoc occasionally trips on test/* type-imports and that should not
-# prevent shipping pack changes.
-echo "[pre-commit] Generating markdown docs (best-effort)..."
-if pnpm run generate:docs >/dev/null 2>&1; then
-	if [ -n "$(git status --porcelain docs/api)" ]; then
-		git add docs/api
-		echo "[pre-commit] Updated docs/api staged."
-	fi
-else
-	echo "[pre-commit] generate:docs failed; continuing without regenerated API docs."
-fi
+# Best-effort markdown doc regeneration into docs/api (gitignored).
+# Failure is non-fatal; typedoc occasionally trips on type-imports and that
+# should not prevent shipping pack changes.
+echo "[pre-commit] Regenerating docs/api (best-effort)..."
+pnpm run generate:docs >/dev/null 2>&1 || \
+  echo "[pre-commit] generate:docs failed; continuing without regenerated API docs."
 
 # Run lint-staged if configured, else fallback to lint
 if [ -f .lintstagedrc ] || grep -q 'lint-staged' package.json 2>/dev/null; then

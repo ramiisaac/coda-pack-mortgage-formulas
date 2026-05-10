@@ -2,5 +2,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "module": "es2020"
-  }
+  },
+  "exclude": ["node_modules", "dist", "test", "**/*.test.ts"]
 }
