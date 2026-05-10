@@ -4,7 +4,7 @@ Mortgage Formulas is a Coda Pack for mortgage loan originators and real estate i
 
 ## Overview
 
-* Purpose: Model mortgages, deals, and properties end to end inside Coda — from raw inputs through amortization, qualification ratios, risk scoring, refinance analysis, and investor deal records.
+* Purpose: Model mortgages, deals, and properties end to end inside Coda -- from raw inputs through amortization, qualification ratios, risk scoring, refinance analysis, and investor deal records.
 * Inputs: Numeric loan parameters (amount, rate, term, program), borrower financial data (income, debts, credit score, down payment), property data (price, taxes, insurance), and JSON payloads that flow between creation formulas.
 * Outputs: Currency- and percent-formatted strings, structured analysis objects (qualification, risk, refinance, ARM, HELOC), amortization rows, and deal records.
 * Audience: Loan originators, real estate investors, and Coda builders constructing mortgage analysis docs and investment deal trackers.
@@ -68,8 +68,8 @@ This pack does not use external authentication.
 
 ## Tables
 
-* `AmortizationSchedules` — produces a per-period amortization schedule from a loan amount, interest rate, and mortgage program. Sync parameters are required (loan amount, rate, program). The pack rebuilds the schedule from the library each sync; rows are keyed by `scheduleId-period`.
-* `Deals` — investment deal analysis records constructed from a JSON array of `DealInput` objects supplied as the sync parameter `dealDataJson`. Each row captures investor, property, mortgage, payments, occupancy, LTV, and APR derived through the domain layer.
+* `AmortizationSchedules` -- produces a per-period amortization schedule from a loan amount, interest rate, and mortgage program. Sync parameters are required (loan amount, rate, program). The pack rebuilds the schedule from the library each sync; rows are keyed by `scheduleId-period`.
+* `Deals` -- investment deal analysis records constructed from a JSON array of `DealInput` objects supplied as the sync parameter `dealDataJson`. Each row captures investor, property, mortgage, payments, occupancy, LTV, and APR derived through the domain layer.
 
 Both tables are full-refresh; pass updated parameters and re-sync to regenerate output.
 
@@ -77,11 +77,11 @@ Both tables are full-refresh; pass updated parameters and re-sync to regenerate 
 
 This pack registers five column formats backed by the formatting formulas. Apply them to a numeric column and the column value is rendered using the corresponding helper.
 
-* `Currency` — renders a number via `FormatCurrency`.
-* `Percentage` — renders a number via `FormatPercentage`.
-* `Rate` — renders an interest-rate decimal via `FormatRate`.
-* `MonthlyPayment` — renders a payment value via `FormatMonthlyPayment`.
-* `LoanAmount` — renders a loan amount via `FormatLoanAmount`.
+* `Currency` -- renders a number via `FormatCurrency`.
+* `Percentage` -- renders a number via `FormatPercentage`.
+* `Rate` -- renders an interest-rate decimal via `FormatRate`.
+* `MonthlyPayment` -- renders a payment value via `FormatMonthlyPayment`.
+* `LoanAmount` -- renders a loan amount via `FormatLoanAmount`.
 
 ## Example usage
 
